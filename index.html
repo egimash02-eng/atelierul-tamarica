@@ -1,185 +1,144 @@
-<!DOCTYPE html>
-<html lang="ro">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#ff4da6">
-  <title>Atelierul Tamaricăi - Ediția Avansată</title>
-  <style>
-    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
-    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(135deg, #ffe6f2, #e6f0ff); display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
-    header { background: #ff4da6; color: white; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); flex-shrink: 0; }
-    header h1 { margin: 0; font-size: 0.98rem; }
-    .top-btns { display: flex; gap: 4px; }
-    button { border: none; border-radius: 10px; padding: 6px 8px; font-weight: bold; font-size: 0.76rem; cursor: pointer; background: white; color: #ff4da6; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
-    button:active { transform: scale(0.95); }
-    button.active { background: #ffe066; color: #222; }
-    .templates { display: flex; gap: 6px; padding: 6px 8px; overflow-x: auto; background: rgba(255,255,255,0.88); flex-shrink: 0; }
-    .templates button { flex-shrink: 0; background: #fff0f6; border: 1px solid #ffb3d9; }
-    .templates button.selected { background: #ff4da6; color: white; }
-    .grid-wrap { flex: 1; display: flex; justify-content: center; align-items: center; padding: 6px; overflow: auto; }
-    #pixelGrid { display: grid; background: white; border: 3px solid #ff80bf; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); touch-action: none; margin: auto; }
-    .cell { border: 1px solid #d8d8d8; display: flex; justify-content: center; align-items: center; font-weight: 800; color: #555; font-size: 0.62rem; cursor: pointer; }
-    .cell.filled { border-color: rgba(0,0,0,0.06); }
-    .cell.glitter { background-image: radial-gradient(circle, rgba(255,255,255,0.92) 15%, transparent 20%), radial-gradient(circle, rgba(255,255,255,0.8) 12%, transparent 18%); background-size: 10px 10px; background-position: 0 0, 5px 5px; }
-    .controls { background: white; padding: 8px 10px 12px; border-top-left-radius: 18px; border-top-right-radius: 18px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 7px; flex-shrink: 0; }
-    .palette-row { display: flex; gap: 7px; overflow-x: auto; padding: 3px 4px; }
-    .num-btn { width: 35px; height: 35px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 0 0 1px #888; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 0.9rem; text-shadow: 0 0 3px #fff, 0 0 3px #fff; color: #111; }
-    .num-btn.selected { transform: scale(1.16); box-shadow: 0 0 0 3px #ff4da6; }
-    .num-btn.done { opacity: 0.3; }
-    .tools-row { display: flex; gap: 5px; justify-content: space-between; }
-    .tools-row button { flex: 1; background: #f8f0f5; color: #333; padding: 7px 3px; font-size: 0.74rem; }
-    .tools-row button.active { background: #ffe066; color: #111; border: 1px solid #f59f00; }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>👑 Atelierul Tamaricăi</h1>
-    <div class="top-btns">
-      <button id="musicBtn" onclick="cycleMusic()">🎵 Muzică: OFF</button>
-      <button onclick="resetLevel()">🔄 Reset</button>
-      <button onclick="saveArt()" style="background:#ffe066;color:#222;">💾 Salvează</button>
-    </div>
-  </header>
-
-  <div class="templates" id="levelTabs"></div>
-  <div class="grid-wrap"><div id="pixelGrid"></div></div>
-
-  <div class="controls">
-    <div class="palette-row" id="palette"></div>
-    <div class="tools-row">
-      <button id="glitterBtn" onclick="toggleGlitter()">✨ Sclipici</button>
-      <button id="hintBtn" onclick="useHint()">💡 Indiciu</button>
-      <button onclick="toggleZoom()">🔍 Zoom</button>
-      <button onclick="changeBg()">🎨 Fundal</button>
-    </div>
-  </div>
   <script>
-    const levels = [
-      {
-        name: "💃 Păpușă Fashion",
-        colors: { 1: "#ffd700", 2: "#8b4513", 3: "#ffe0bd", 4: "#ff1493", 5: "#ff69b4", 6: "#00bfff", 7: "#9370db", 8: "#222222", 9: "#ffffff" },
-        rows: [
-          "000000101010000000",
-          "000000111110000000",
-          "000002222222000000",
-          "000022222222200000",
-          "000223333333220000",
-          "000223893389322000",
-          "000223334333220000",
-          "000222333332220000",
-          "002200053500022000",
-          "002000444440002000",
-          "000005464645000000",
-          "000033444443300000",
-          "000330771770330000",
-          "000007757577000000",
-          "000077577757700000",
-          "000775777775770000",
-          "007777777777777000",
-          "000003300033000000",
-          "000004400044000000"
-        ]
-      },
-      {
-        name: "🧚 Zână Fermecată",
-        colors: { 1: "#ffd700", 2: "#ff69b4", 3: "#ffe0bd", 4: "#00ced1", 5: "#7fffd4", 6: "#9370db", 7: "#ff1493", 8: "#222222" },
-        rows: [
-          "000000011100000000",
-          "000000111110000000",
-          "000001133311000000",
-          "004401383831044000",
-          "045541337331455400",
-          "454554033304554540",
-          "455454226224545540",
-          "045543266623455400",
-          "004433626263344000",
-          "000330666660330000",
-          "004540262620454000",
-          "045542266622455400",
-          "045426626266245400",
-          "004026266626204000",
-          "000000030300000000",
-          "000000030300000000",
-          "000000220220000000"
-        ]
-      },
-      {
-        name: "🏰 Castel de Basm",
-        colors: { 1: "#ff1493", 2: "#ff69b4", 3: "#fff0f5", 4: "#ffd700", 5: "#00bfff", 6: "#8b4513", 7: "#32cd32", 8: "#9370db" },
-        rows: [
-          "000000001000000000",
-          "000000011100000000",
-          "001000114110001000",
-          "011100888880011100",
-          "114110335330114110",
-          "222220335330222220",
-          "335332222222335330",
-          "335333343433335330",
-          "333333353533333330",
-          "335333333333335330",
-          "333333666663333330",
-          "335336646466335330",
-          "333336666666333330",
-          "777776666666777770",
-          "717476666666747170",
-          "777777777777777770"
-        ]
-      },
-      {
-        name: "🦋 Fluture Regal",
-        colors: { 1: "#222222", 2: "#ff1493", 3: "#ff69b4", 4: "#ffd700", 5: "#00bfff", 6: "#9370db", 7: "#ff8c00", 8: "#ffffff" },
-        rows: [
-          "000001000001000000",
-          "000000100010000000",
-          "011110010100111100",
-          "122221011101222210",
-          "124822114112284210",
-          "122233111113322210",
-          "166333314133336610",
-          "016677311137766100",
-          "001111114111111000",
-          "015577311137755100",
-          "158553314133558510",
-          "155566111116655510",
-          "016661001001666100",
-          "001110001000111000"
-        ]
-      },
-      {
-        name: "🐱 Pisicuță Regată",
-        colors: { 1: "#ffd700", 2: "#ff1493", 3: "#333333", 4: "#ffb6c1", 5: "#ffffff", 6: "#00bfff", 7: "#ff69b4", 8: "#9370db" },
-        rows: [
-          "000000101010000000",
-          "000000121210000000",
-          "003000111110003000",
-          "034303333333034300",
-          "034335555555334300",
-          "033555555555553300",
-          "035563555556355300",
-          "035566555556655300",
-          "035445557555445300",
-          "003555533355553000",
-          "000338881888330000",
-          "003555888885553000",
-          "003555555555553000",
-          "000335533355330000",
-          "000003300033000000"
-        ]
-      }
+    const PALETTE = {
+      1: "#ff1493", 2: "#ff69b4", 3: "#ffb6c1", 4: "#ffe4e1",
+      5: "#ffd700", 6: "#ffa500", 7: "#ff6347", 8: "#dc143c",
+      9: "#9370db", 10: "#ba55d3", 11: "#dda0dd", 12: "#4b0082",
+      13: "#00bfff", 14: "#87cefa", 15: "#e0ffff", 16: "#1e90ff",
+      17: "#00ced1", 18: "#40e0d0", 19: "#32cd32", 20: "#98fb98",
+      21: "#2e8b57", 22: "#ffe0bd", 23: "#f4a460", 24: "#8b4513",
+      25: "#ffffff", 26: "#d3d3d3", 27: "#483d8b", 28: "#222222"
+    };
+
+    const scenes = [
+      { name: "🦄 Unicorn & Curcubeu", type: "unicorn" },
+      { name: "👸 Prințesa Basmelor", type: "princess" },
+      { name: "🐱 Pisicuță în Spațiu", type: "spacecat" },
+      { name: "🏰 Castelul Fermecat", type: "castle" },
+      { name: "🍭 Lumea Dulciurilor", type: "candy" }
     ];
 
+    function buildFullGrid(type) {
+      const R = 26, C = 22;
+      const g = Array.from({ length: R }, () => Array(C).fill(15));
+      if (type === "unicorn") {
+        for (let r = 0; r < R; r++) {
+          for (let c = 0; c < C; c++) {
+            if (r < 5) g[r][c] = (r + c) % 5 === 0 ? 5 : 14;
+            else if (r < 11) g[r][c] = [8, 6, 5, 19, 13, 9][(r + c) % 6];
+            else if (r < 19) g[r][c] = (c % 4 === 0) ? 11 : 4;
+            else g[r][c] = (c % 2 === 0) ? 19 : 20;
+          }
+        }
+        // Norisori jos
+        for (let c = 1; c < 8; c++) { g[18][c] = 25; g[19][c] = 26; }
+        for (let c = 14; c < 21; c++) { g[18][c] = 25; g[19][c] = 26; }
+        // Corn auriu
+        g[2][10]=5; g[3][10]=6; g[4][9]=5; g[4][10]=6; g[4][11]=5;
+        // Cap si corp unicorn
+        for (let r = 5; r <= 12; r++) for (let c = 7; c <= 14; c++) g[r][c] = 25;
+        g[7][9] = 28; g[7][12] = 28; g[8][9] = 16; g[8][12] = 16;
+        g[10][8] = 2; g[10][13] = 2; g[11][10] = 1; g[11][11] = 1;
+        // Coama multicolor
+        for (let r = 5; r <= 15; r++) { g[r][6] = (r % 2 === 0) ? 1 : 10; g[r][15] = (r % 2 === 0) ? 17 : 9; }
+        for (let r = 13; r <= 20; r++) for (let c = 8; c <= 13; c++) g[r][c] = (r === 16 || r === 17) ? 3 : 25;
+        // Copite
+        for (let r = 21; r <= 23; r++) { g[r][8]=25; g[r][9]=25; g[r][12]=25; g[r][13]=25; }
+        g[24][8]=5; g[24][9]=6; g[24][12]=5; g[24][13]=6;
+        // Flori in iarba
+        [2, 5, 11, 16, 19].forEach((fc, i) => { g[22][fc] = (i % 2 === 0) ? 1 : 7; g[23][fc] = 21; });
+      } else if (type === "princess") {
+        for (let r = 0; r < R; r++) {
+          for (let c = 0; c < C; c++) {
+            if (r < 12) g[r][c] = (r * 3 + c) % 7 === 0 ? 5 : (r < 6 ? 14 : 15);
+            else if (r < 21) g[r][c] = (c % 3 === 0) ? 4 : 11;
+            else g[r][c] = (r + c) % 2 === 0 ? 19 : 21;
+          }
+        }
+        // Coroana
+        g[2][9]=5; g[2][11]=5; g[3][8]=5; g[3][9]=1; g[3][10]=5; g[3][11]=13; g[3][12]=5;
+        // Par si fata
+        for (let r = 4; r <= 11; r++) for (let c = 6; c <= 15; c++) g[r][c] = (c < 8 || c > 13) ? 6 : 22;
+        g[4][8]=5; g[4][9]=6; g[4][10]=5; g[4][11]=6; g[4][12]=5; g[4][13]=6;
+        g[7][9]=28; g[7][12]=28; g[8][8]=2; g[8][13]=2; g[9][10]=8; g[9][11]=8;
+        // Rochie ampla cu 10 culori
+        for (let r = 11; r <= 22; r++) {
+          const span = Math.min(8, Math.floor((r - 9) * 0.7));
+          for (let c = 10 - span; c <= 11 + span; c++) {
+            if (r < 14) g[r][c] = (c === 10 || c === 11) ? 5 : 1;
+            else g[r][c] = [1, 2, 3, 9, 10, 17, 5][(r + c) % 7];
+          }
+        }
+        // Brate si bagheta
+        g[12][6]=22; g[13][5]=22; g[12][15]=22; g[13][16]=22;
+        g[10][17]=5; g[11][17]=1; g[12][17]=5; g[9][17]=13;
+      } else if (type === "spacecat") {
+        for (let r = 0; r < R; r++) {
+          for (let c = 0; c < C; c++) {
+            const v = (r * 7 + c * 13) % 19;
+            g[r][c] = v === 0 ? 5 : (v === 1 ? 13 : (v === 2 ? 10 : (r % 2 === 0 ? 12 : 27)));
+          }
+        }
+        // Planete colorate
+        for (let r = 2; r <= 5; r++) for (let c = 2; c <= 5; c++) g[r][c] = (r + c) % 2 === 0 ? 6 : 7;
+        g[3][1]=5; g[3][6]=5;
+        for (let r = 18; r <= 22; r++) for (let c = 15; c <= 19; c++) g[r][c] = (r % 2 === 0) ? 17 : 18;
+        // Casca astronaut
+        for (let r = 5; r <= 14; r++) for (let c = 6; c <= 15; c++) g[r][c] = (r === 5 || r === 14 || c === 6 || c === 15) ? 14 : 15;
+        // Urechi si cap pisica
+        g[6][8]=24; g[6][13]=24; g[7][8]=2; g[7][13]=2;
+        for (let r = 8; r <= 12; r++) for (let c = 8; c <= 13; c++) g[r][c] = 25;
+        g[9][9]=28; g[9][12]=28; g[10][10]=1; g[10][11]=1; g[11][8]=3; g[11][13]=3;
+        // Costum spatial
+        for (let r = 15; r <= 21; r++) for (let c = 7; c <= 14; c++) g[r][c] = (r === 17) ? 1 : ((c === 10 || c === 11) ? 5 : 26);
+        g[22][8]=7; g[22][9]=7; g[22][12]=7; g[22][13]=7;
+      } else if (type === "castle") {
+        for (let r = 0; r < R; r++) {
+          for (let c = 0; c < C; c++) {
+            if (r < 9) g[r][c] = (r + c) % 6 === 0 ? 5 : 16;
+            else if (r < 17) g[r][c] = (r % 2 === 0) ? 14 : 11;
+            else if (r < 22) g[r][c] = (c % 2 === 0) ? 19 : 20;
+            else g[r][c] = (c % 3 === 0) ? 13 : 17;
+          }
+        }
+        // Turnuri si acoperisuri
+        for (let r = 3; r <= 7; r++) for (let c = 9; c <= 12; c++) g[r][c] = 1;
+        for (let r = 6; r <= 9; r++) { for (let c = 3; c <= 6; c++) g[r][c] = 10; for (let c = 15; c <= 18; c++) g[r][c] = 10; }
+        g[2][10]=5; g[2][11]=5; g[5][4]=5; g[5][16]=5;
+        // Ziduri castel
+        for (let r = 8; r <= 20; r++) for (let c = 7; c <= 14; c++) g[r][c] = (r + c) % 3 === 0 ? 3 : 4;
+        for (let r = 10; r <= 20; r++) { for (let c = 3; c <= 6; c++) g[r][c] = 25; for (let c = 15; c <= 18; c++) g[r][c] = 25; }
+        // Ferestre si poarta
+        g[11][10]=13; g[11][11]=13; g[12][4]=5; g[12][16]=5;
+        for (let r = 16; r <= 20; r++) for (let c = 9; c <= 12; c++) g[r][c] = (r === 16) ? 6 : 24;
+      } else {
+        // Lumea Dulciurilor
+        for (let r = 0; r < R; r++) {
+          for (let c = 0; c < C; c++) {
+            g[r][c] = [4, 15, 11, 20, 3][(r + Math.floor(c / 2)) % 5];
+          }
+        }
+        // Acadea uriasa stanga
+        for (let r = 4; r <= 11; r++) for (let c = 2; c <= 8; c++) g[r][c] = [1, 5, 13, 19, 9][(r + c) % 5];
+        for (let r = 12; r <= 21; r++) g[r][5] = 25;
+        // Briosa uriasa dreapta
+        for (let r = 14; r <= 21; r++) for (let c = 11; c <= 19; c++) g[r][c] = (c % 2 === 0) ? 23 : 24;
+        for (let r = 8; r <= 13; r++) for (let c = 10; c <= 20; c++) g[r][c] = (r % 2 === 0) ? 2 : 3;
+        g[10][12]=5; g[10][15]=13; g[10][18]=19; g[12][13]=7; g[12][17]=9;
+        for (let r = 5; r <= 7; r++) for (let c = 14; c <= 16; c++) g[r][c] = 8;
+        g[4][15] = 21;
+      }
+      return g;
+    }
+
     let currentLevel = 0, selectedNum = 1, glitterOn = false, isDrawing = false, filledState = [], bgIndex = 0, gridMatrix = [], zoomBig = false;
-    const bgs = ["linear-gradient(135deg, #ffe6f2, #e6f0ff)", "linear-gradient(135deg, #fff3bf, #ffdeeb)", "linear-gradient(135deg, #e3fafc, #f3d9fa)", "linear-gradient(135deg, #e6fcf5, #fff0f6)"];
+    const bgs = ["#fff0f6", "#f3f0ff", "#e6fcf5", "#fff9db"];
 
     function initTabs() {
       const tabs = document.getElementById('levelTabs');
       tabs.innerHTML = '';
-      levels.forEach((lvl, i) => {
+      scenes.forEach((sc, i) => {
         const b = document.createElement('button');
-        b.textContent = lvl.name;
+        b.textContent = sc.name;
         if (i === currentLevel) b.classList.add('selected');
         b.onclick = () => loadLevel(i);
         tabs.appendChild(b);
@@ -188,10 +147,10 @@
 
     function loadLevel(idx) {
       currentLevel = idx;
-      const lvl = levels[idx];
-      gridMatrix = lvl.rows.map(r => r.split('').map(Number));
+      gridMatrix = buildFullGrid(scenes[idx].type);
       filledState = gridMatrix.map(row => row.map(() => false));
-      selectedNum = Number(Object.keys(lvl.colors)[0]);
+      const present = new Set(gridMatrix.flat());
+      selectedNum = [...present].sort((a, b) => a - b)[0];
       initTabs();
       renderPalette();
       renderGrid();
@@ -200,16 +159,15 @@
     function renderPalette() {
       const pal = document.getElementById('palette');
       pal.innerHTML = '';
-      const lvl = levels[currentLevel];
-      Object.entries(lvl.colors).forEach(([numStr, color]) => {
-        const num = Number(numStr);
+      const present = [...new Set(gridMatrix.flat())].sort((a, b) => a - b);
+      present.forEach(num => {
         const btn = document.createElement('div');
         btn.className = 'num-btn' + (num === selectedNum ? ' selected' : '');
-        btn.style.background = color;
+        btn.style.background = PALETTE[num];
         btn.textContent = num;
-        let remaining = 0;
-        gridMatrix.forEach((r, ri) => r.forEach((val, ci) => { if (val === num && !filledState[ri][ci]) remaining++; }));
-        if (remaining === 0) btn.classList.add('done');
+        let rem = 0;
+        gridMatrix.forEach((r, ri) => r.forEach((v, ci) => { if (v === num && !filledState[ri][ci]) rem++; }));
+        if (rem === 0) btn.classList.add('done');
         btn.onclick = () => { selectedNum = num; renderPalette(); renderGrid(); };
         pal.appendChild(btn);
       });
@@ -217,11 +175,11 @@
 
     function renderGrid() {
       const gridEl = document.getElementById('pixelGrid');
-      const lvl = levels[currentLevel];
       const rows = gridMatrix.length, cols = gridMatrix[0].length;
-      const maxSize = Math.min(window.innerWidth - 16, window.innerHeight - 205);
-      const baseSize = Math.floor(maxSize / Math.max(rows, cols));
-      const cellSize = zoomBig ? Math.max(26, baseSize + 8) : Math.max(17, baseSize);
+      const availW = window.innerWidth - 10;
+      const availH = window.innerHeight - 175;
+      const fitSize = Math.floor(Math.min(availW / cols, availH / rows));
+      const cellSize = zoomBig ? Math.max(24, fitSize + 9) : Math.max(15, fitSize);
       gridEl.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
       gridEl.style.gridTemplateRows = `repeat(${rows}, ${cellSize}px)`;
       gridEl.innerHTML = '';
@@ -233,15 +191,13 @@
           cell.className = 'cell';
           cell.dataset.r = r;
           cell.dataset.c = c;
-          if (val !== 0) {
-            if (filledState[r][c]) {
-              cell.style.backgroundColor = lvl.colors[val];
-              cell.classList.add('filled');
-              if (glitterOn) cell.classList.add('glitter');
-            } else {
-              cell.textContent = val;
-              if (val === selectedNum) cell.style.backgroundColor = '#fff9db';
-            }
+          if (filledState[r][c]) {
+            cell.style.backgroundColor = PALETTE[val];
+            cell.classList.add('filled');
+            if (glitterOn) cell.classList.add('glitter');
+          } else {
+            cell.textContent = val;
+            if (val === selectedNum) cell.style.backgroundColor = '#fff3bf';
           }
           gridEl.appendChild(cell);
         }
@@ -254,8 +210,8 @@
         filledState[r][c] = true;
         renderGrid();
         renderPalette();
-        const allDone = gridMatrix.every((row, ri) => row.every((v, ci) => v === 0 || filledState[ri][ci]));
-        if (allDone) setTimeout(() => alert('🎉 Felicitări, Tamarica! Ai terminat această capodoperă!'), 150);
+        const allDone = gridMatrix.every((row, ri) => row.every((_, ci) => filledState[ri][ci]));
+        if (allDone) setTimeout(() => alert('🎉 Bravo, Tamarica! Ai colorat tot tabloul!'), 150);
       }
     }
 
@@ -277,9 +233,7 @@
       document.getElementById('glitterBtn').classList.toggle('active', glitterOn);
       renderGrid();
     }
-
     function toggleZoom() { zoomBig = !zoomBig; renderGrid(); }
-
     function useHint() {
       for (let r = 0; r < gridMatrix.length; r++) {
         for (let c = 0; c < gridMatrix[0].length; c++) {
@@ -287,38 +241,35 @@
         }
       }
     }
-
     function resetLevel() { loadLevel(currentLevel); }
-    function changeBg() { bgIndex = (bgIndex + 1) % bgs.length; document.body.style.background = bgs[bgIndex]; }
+    function changeBg() { bgIndex = (bgIndex + 1) % bgs.length; document.querySelector('.grid-wrap').style.background = bgs[bgIndex]; }
 
     function saveArt() {
-      const lvl = levels[currentLevel];
-      const rows = gridMatrix.length, cols = gridMatrix[0].length, size = 30;
+      const rows = gridMatrix.length, cols = gridMatrix[0].length, size = 25;
       const c = document.createElement('canvas');
       c.width = cols * size; c.height = rows * size;
       const ctx = c.getContext('2d');
       ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
       for (let r = 0; r < rows; r++) {
         for (let col = 0; col < cols; col++) {
-          const val = gridMatrix[r][col];
-          if (val !== 0 && filledState[r][col]) {
-            ctx.fillStyle = lvl.colors[val];
+          if (filledState[r][col]) {
+            ctx.fillStyle = PALETTE[gridMatrix[r][col]];
             ctx.fillRect(col * size, r * size, size, size);
           }
         }
       }
       const a = document.createElement('a');
-      a.download = `tamarica-${lvl.name}.png`;
+      a.download = `tamarica-${scenes[currentLevel].type}.png`;
       a.href = c.toDataURL();
       a.click();
     }
 
     let audioCtx = null, songIdx = 0, musicTimer = null;
     const songs = [
-      { name: "OFF", notes: [] },
-      { name: "⭐ Steluța", notes: [261.63,261.63,392.00,392.00,440.00,440.00,392.00,0,349.23,349.23,329.63,329.63,293.66,293.66,261.63,0] },
-      { name: "🧚 Zâne", notes: [523.25,659.25,783.99,659.25,587.33,698.46,880.00,698.46,523.25,659.25,783.99,1046.50,880.00,783.99,659.25,0] },
-      { name: "🎈 Vesel", notes: [392.00,440.00,493.88,523.25,587.33,523.25,493.88,440.00,392.00,329.63,392.00,523.25,0] }
+      { name: "Mozart: OFF", tempo: 400, notesStr: "" },
+      { name: "Sonata K.545", tempo: 320, notesStr: "523,659,784,494,523,587,523,0,880,1046,784,659,698,659,587,523,0" },
+      { name: "Mica Serenadă", tempo: 300, notesStr: "784,0,587,784,0,587,784,587,784,988,1175,0,1046,0,880,1046,0,880,1046,880,698,587,0" },
+      { name: "Variațiuni Mozart", tempo: 360, notesStr: "523,523,784,784,880,880,784,0,698,698,659,659,587,587,523,0" }
     ];
 
     function cycleMusic() {
@@ -326,23 +277,24 @@
       songIdx = (songIdx + 1) % songs.length;
       const btn = document.getElementById('musicBtn');
       const song = songs[songIdx];
-      btn.textContent = "🎵 " + song.name;
+      btn.textContent = "🎼 " + song.name;
       if (songIdx === 0) { btn.classList.remove('active'); return; }
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       btn.classList.add('active');
+      const notes = song.notesStr.split(',').map(Number);
       let step = 0;
       musicTimer = setInterval(() => {
-        const freq = song.notes[step % song.notes.length];
+        const freq = notes[step % notes.length];
         if (freq > 0) {
           const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-          osc.type = 'triangle'; osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+          osc.type = 'sine'; osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
           osc.connect(gain); gain.connect(audioCtx.destination);
-          osc.start(); osc.stop(audioCtx.currentTime + 0.45);
+          osc.start(); osc.stop(audioCtx.currentTime + 0.65);
         }
         step++;
-      }, 420);
+      }, song.tempo);
     }
 
     window.addEventListener('resize', renderGrid);

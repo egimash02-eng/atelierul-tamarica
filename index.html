@@ -21,7 +21,7 @@
     .templates button.selected { background: #ff4da6; color: white; }
     .grid-wrap { flex: 1; display: flex; justify-content: center; align-items: center; padding: 8px; overflow: hidden; }
     #pixelGrid { display: grid; background: white; border: 3px solid #ff80bf; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); touch-action: none; }
-    .cell { border: 1px solid #d0d0d0; display: flex; justify-content: center; align-items: center; font-weight: bold; color: #555; font-size: 0.75rem; cursor: pointer; }
+    .cell { border: 1px solid #cccccc; display: flex; justify-content: center; align-items: center; font-weight: bold; color: #444; font-size: 0.78rem; cursor: pointer; }
     .cell.filled { border-color: rgba(0,0,0,0.08); }
     .cell.glitter { background-image: radial-gradient(circle, rgba(255,255,255,0.9) 14%, transparent 18%), radial-gradient(circle, rgba(255,255,255,0.75) 12%, transparent 16%); background-size: 12px 12px; background-position: 0 0, 6px 6px; }
     .controls { background: white; padding: 8px 10px 12px; border-top-left-radius: 18px; border-top-right-radius: 18px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
@@ -60,91 +60,96 @@
       {
         name: "👸 Prințesă",
         colors: { 1: "#ffd700", 2: "#ffe0bd", 3: "#ff1493", 4: "#ff69b4", 5: "#00bfff", 6: "#222222" },
-        grid: [,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
-          [0,3,3,3,3,3,3,3,3,3,3,3]
+        rows: [
+          "000010101000",
+          "000011111000",
+          "000111111100",
+          "001122222110",
+          "001262226210",
+          "001222322210",
+          "000122222100",
+          "000043334000",
+          "000433533400",
+          "004333333340",
+          "043333333334",
+          "033333333333"
         ]
       },
       {
         name: "👑 Coroană",
         colors: { 1: "#ffd700", 2: "#ff1493", 3: "#00bfff", 4: "#ff8c00" },
-        grid: [,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
-          [0,0,0,0,0,0,0,0,0,0,0,0]
+        rows: [
+          "000000000000",
+          "000002000000",
+          "010001000010",
+          "011011100110",
+          "011112111110",
+          "013111113110",
+          "011144411110",
+          "011111111110",
+          "012131213120",
+          "011111111110",
+          "000000000000",
+          "000000000000"
         ]
       },
       {
         name: "🐱 Pisicuță",
         colors: { 1: "#ffb6c1", 2: "#333333", 3: "#ff69b4", 4: "#87cefa", 5: "#f0f0f0" },
-        grid: [,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
-          [0,0,0,2,2,2,2,2,2,0,0,0]
+        rows: [
+          "000000000000",
+          "002000000200",
+          "002100001200",
+          "002122221200",
+          "002555555200",
+          "002545545200",
+          "002553355200",
+          "000255552000",
+          "000233332000",
+          "002555555200",
+          "002555555200",
+          "000222222000"
         ]
       },
       {
         name: "🦄 Unicorn",
         colors: { 1: "#ffd700", 2: "#ff69b4", 3: "#9370db", 4: "#00ced1", 5: "#222222", 6: "#f8e8f8" },
-        grid: [,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
-          [0,0,0,6,6,6,0,0,0,0,0,0]
+        rows: [
+          "000001000000",
+          "000001000000",
+          "000011100000",
+          "000226620000",
+          "002366662000",
+          "003665666000",
+          "004666666600",
+          "002666666200",
+          "000266666000",
+          "000666660000",
+          "000666660000",
+          "000660660000"
         ]
       },
       {
         name: "💖 Inimioară",
         colors: { 1: "#ff1493", 2: "#ff69b4", 3: "#ffb6c1", 4: "#ffffff" },
-        grid: [,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
-          [0,0,0,0,0,0,0,0,0,0,0,0]
+        rows: [
+          "000000000000",
+          "001110011100",
+          "012221122210",
+          "124222222221",
+          "122222222221",
+          "122233332221",
+          "012233332210",
+          "001222222100",
+          "000122221000",
+          "000012210000",
+          "000001100000",
+          "000000000000"
         ]
       }
     ];
 
-    let currentLevel = 0, selectedNum = 1, glitterOn = false, isDrawing = false, filledState = [], bgIndex = 0;
+    let currentLevel = 0, selectedNum = 1, glitterOn = false, isDrawing = false, filledState = [], bgIndex = 0, gridMatrix = [];
     const bgs = ["linear-gradient(135deg, #ffe6f2, #e6f0ff)", "linear-gradient(135deg, #fff3bf, #ffdeeb)", "linear-gradient(135deg, #e3fafc, #f3d9fa)"];
 
     function initTabs() {
@@ -162,7 +167,8 @@
     function loadLevel(idx) {
       currentLevel = idx;
       const lvl = levels[idx];
-      filledState = lvl.grid.map(row => row.map(() => false));
+      gridMatrix = lvl.rows.map(r => r.split('').map(Number));
+      filledState = gridMatrix.map(row => row.map(() => false));
       selectedNum = Number(Object.keys(lvl.colors)[0]);
       initTabs();
       renderPalette();
@@ -180,7 +186,7 @@
         btn.style.background = color;
         btn.textContent = num;
         let remaining = 0;
-        lvl.grid.forEach((r, ri) => r.forEach((val, ci) => { if (val === num && !filledState[ri][ci]) remaining++; }));
+        gridMatrix.forEach((r, ri) => r.forEach((val, ci) => { if (val === num && !filledState[ri][ci]) remaining++; }));
         if (remaining === 0) btn.classList.add('done');
         btn.onclick = () => { selectedNum = num; renderPalette(); renderGrid(); };
         pal.appendChild(btn);
@@ -190,16 +196,16 @@
     function renderGrid() {
       const gridEl = document.getElementById('pixelGrid');
       const lvl = levels[currentLevel];
-      const rows = lvl.grid.length, cols = lvl.grid[0].length;
+      const rows = gridMatrix.length, cols = gridMatrix[0].length;
       const maxSize = Math.min(window.innerWidth - 24, window.innerHeight - 210);
-      const cellSize = Math.floor(maxSize / Math.max(rows, cols));
+      const cellSize = Math.max(22, Math.floor(maxSize / Math.max(rows, cols)));
       gridEl.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
       gridEl.style.gridTemplateRows = `repeat(${rows}, ${cellSize}px)`;
       gridEl.innerHTML = '';
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          const val = lvl.grid[r][c];
+          const val = gridMatrix[r][c];
           const cell = document.createElement('div');
           cell.className = 'cell';
           cell.dataset.r = r;
@@ -220,13 +226,12 @@
     }
 
     function paintCell(r, c) {
-      const lvl = levels[currentLevel];
-      const val = lvl.grid[r][c];
+      const val = gridMatrix[r][c];
       if (val === selectedNum && !filledState[r][c]) {
         filledState[r][c] = true;
         renderGrid();
         renderPalette();
-        const allDone = lvl.grid.every((row, ri) => row.every((v, ci) => v === 0 || filledState[ri][ci]));
+        const allDone = gridMatrix.every((row, ri) => row.every((v, ci) => v === 0 || filledState[ri][ci]));
         if (allDone) setTimeout(() => alert('🎉 Bravo, Tamarica! Ai terminat desenul perfect!'), 150);
       }
     }
@@ -253,10 +258,9 @@
     }
 
     function useHint() {
-      const lvl = levels[currentLevel];
-      for (let r = 0; r < lvl.grid.length; r++) {
-        for (let c = 0; c < lvl.grid[0].length; c++) {
-          if (lvl.grid[r][c] === selectedNum && !filledState[r][c]) { paintCell(r, c); return; }
+      for (let r = 0; r < gridMatrix.length; r++) {
+        for (let c = 0; c < gridMatrix[0].length; c++) {
+          if (gridMatrix[r][c] === selectedNum && !filledState[r][c]) { paintCell(r, c); return; }
         }
       }
     }
@@ -266,14 +270,14 @@
 
     function saveArt() {
       const lvl = levels[currentLevel];
-      const rows = lvl.grid.length, cols = lvl.grid[0].length, size = 30;
+      const rows = gridMatrix.length, cols = gridMatrix[0].length, size = 30;
       const c = document.createElement('canvas');
       c.width = cols * size; c.height = rows * size;
       const ctx = c.getContext('2d');
       ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
       for (let r = 0; r < rows; r++) {
         for (let col = 0; col < cols; col++) {
-          const val = lvl.grid[r][col];
+          const val = gridMatrix[r][col];
           if (val !== 0 && filledState[r][col]) {
             ctx.fillStyle = lvl.colors[val];
             ctx.fillRect(col * size, r * size, size, size);

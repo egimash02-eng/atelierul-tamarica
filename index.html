@@ -5,28 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#ff69b4">
-  <title>Atelierul Tamaricăi</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23ff69b4%22/><text x=%2250%22 y=%2275%22 font-size=%2265%22 text-anchor=%22middle%22>👑</text></svg>">
+  <meta name="theme-color" content="#ff4da6">
+  <title>Atelierul Tamaricăi - Colorat pe Numere</title>
   <style>
-    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: none; }
-    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(135deg, #ffe6f2, #e6f0ff); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-    header { background: #ff4da6; color: white; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-    header h1 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 6px; }
-    .top-btns { display: flex; gap: 6px; }
-    button { border: none; border-radius: 12px; padding: 7px 11px; font-weight: bold; font-size: 0.85rem; cursor: pointer; background: white; color: #ff4da6; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: transform 0.1s; }
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(135deg, #ffe6f2, #e6f0ff); display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+    header { background: #ff4da6; color: white; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); flex-shrink: 0; }
+    header h1 { margin: 0; font-size: 1.05rem; }
+    .top-btns { display: flex; gap: 5px; }
+    button { border: none; border-radius: 10px; padding: 6px 9px; font-weight: bold; font-size: 0.8rem; cursor: pointer; background: white; color: #ff4da6; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
     button:active { transform: scale(0.95); }
-    button.active { background: #ffe066; color: #333; }
-    .templates { display: flex; gap: 6px; padding: 8px; overflow-x: auto; background: rgba(255,255,255,0.7); white-space: nowrap; touch-action: pan-x; }
+    button.active { background: #ffe066; color: #222; }
+    .templates { display: flex; gap: 6px; padding: 6px 8px; overflow-x: auto; background: rgba(255,255,255,0.85); flex-shrink: 0; }
     .templates button { flex-shrink: 0; background: #fff0f6; border: 1px solid #ffb3d9; }
-    .canvas-wrap { flex: 1; display: flex; justify-content: center; align-items: center; padding: 10px; position: relative; }
-    canvas { background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); max-width: 100%; max-height: 100%; border: 4px solid #ffb3d9; }
-    .controls { background: white; padding: 10px; border-top-left-radius: 20px; border-top-right-radius: 20px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 8px; }
-    .row { display: flex; gap: 6px; overflow-x: auto; align-items: center; padding-bottom: 2px; touch-action: pan-x; }
-    .swatch { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 0 0 1px #ccc; cursor: pointer; }
-    .swatch.selected { transform: scale(1.18); box-shadow: 0 0 0 2px #ff4da6; }
-    .sticker-btn { font-size: 1.3rem; padding: 4px 8px; background: #f8f9fa; }
+    .templates button.selected { background: #ff4da6; color: white; }
+    .grid-wrap { flex: 1; display: flex; justify-content: center; align-items: center; padding: 8px; overflow: hidden; }
+    #pixelGrid { display: grid; background: white; border: 3px solid #ff80bf; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); touch-action: none; }
+    .cell { border: 1px solid #e0e0e0; display: flex; justify-content: center; align-items: center; font-weight: bold; color: #777; font-size: 0.72rem; cursor: pointer; transition: background 0.1s; }
+    .cell.filled { border-color: rgba(0,0,0,0.06); }
+    .cell.glitter { background-image: radial-gradient(circle, rgba(255,255,255,0.85) 12%, transparent 15%), radial-gradient(circle, rgba(255,255,255,0.7) 10%, transparent 14%); background-size: 12px 12px; background-position: 0 0, 6px 6px; }
+    .controls { background: white; padding: 8px 10px 12px; border-top-left-radius: 18px; border-top-right-radius: 18px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+    .palette-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 4px; justify-content: flex-start; }
+    .num-btn { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 0 0 1px #bbb; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 0.95rem; text-shadow: 0 0 3px rgba(255,255,255,0.9), 0 0 3px rgba(255,255,255,0.9); color: #111; }
+    .num-btn.selected { transform: scale(1.15); box-shadow: 0 0 0 3px #ff4da6; }
+    .num-btn.done { opacity: 0.35; }
+    .tools-row { display: flex; gap: 6px; justify-content: space-between; align-items: center; }
+    .tools-row button { flex: 1; background: #f8f0f5; color: #333; padding: 7px 4px; font-size: 0.78rem; }
+    .tools-row button.active { background: #ffe066; color: #111; border: 1px solid #f59f00; }
   </style>
 </head>
 <body>
@@ -34,228 +39,279 @@
     <h1>👑 Atelierul Tamaricăi</h1>
     <div class="top-btns">
       <button id="musicBtn" onclick="toggleMusic()">🎵 Muzică</button>
-      <button onclick="clearCanvas()">🗑️ Nou</button>
+      <button onclick="resetLevel()">🔄 Reset</button>
       <button onclick="saveArt()" style="background:#ffe066;color:#222;">💾 Salvează</button>
     </div>
   </header>
 
-  <div class="templates">
-    <button onclick="drawTemplate('princess')">👸 Prințesă</button>
-    <button onclick="drawTemplate('cat')">🐱 Pisicuță</button>
-    <button onclick="drawTemplate('unicorn')">🦄 Unicorn</button>
-    <button onclick="drawTemplate('butterfly')">🦋 Fluture</button>
-    <button onclick="drawTemplate('cupcake')">🧁 Brioșă</button>
-    <button onclick="drawTemplate('blank')">📄 Foaie Albă</button>
-  </div>
-
-  <div class="canvas-wrap">
-    <canvas id="artCanvas" width="360" height="420"></canvas>
-  </div>
+  <div class="templates" id="levelTabs"></div>
+  <div class="grid-wrap"><div id="pixelGrid"></div></div>
 
   <div class="controls">
-    <div class="row" id="palette"></div>
-    <div class="row">
-      <button id="brushBtn" class="active" onclick="setMode('brush')">🖌️ Pensulă</button>
-      <button id="glitterBtn" onclick="setMode('glitter')">✨ Sclipici</button>
-      <button id="eraserBtn" onclick="setMode('eraser')">🧽 Radieră</button>
-      <input type="range" id="brushSize" min="3" max="28" value="10" style="width:75px;">
+    <div class="palette-row" id="palette"></div>
+    <div class="tools-row">
+      <button id="glitterBtn" onclick="toggleGlitter()">✨ Sclipici: OPRIT</button>
+      <button id="hintBtn" onclick="useHint()">💡 Indiciu</button>
       <button onclick="changeBg()">🎨 Fundal</button>
     </div>
-    <div class="row">
-      <span style="font-size:0.8rem;font-weight:bold;color:#666;">Abțibilduri:</span>
-      <button class="sticker-btn" onclick="setSticker('👑')">👑</button>
-      <button class="sticker-btn" onclick="setSticker('💖')">💖</button>
-      <button class="sticker-btn" onclick="setSticker('⭐')">⭐</button>
-      <button class="sticker-btn" onclick="setSticker('🌸')">🌸</button>
-      <button class="sticker-btn" onclick="setSticker('🎀')">🎀</button>
-      <button class="sticker-btn" onclick="setSticker('🦋')">🦋</button>
-      <button class="sticker-btn" onclick="setSticker('💎')">💎</button>
-    </div>
   </div>
-
   <script>
-    const canvas = document.getElementById('artCanvas');
-    const ctx = canvas.getContext('2d');
-    const colors = ['#ff1493','#ff69b4','#ffb6c1','#ff0000','#ff7f00','#ffd700','#32cd32','#00ced1','#1e90ff','#9370db','#8b4513','#222222'];
-    let currentColor = colors[0];
-    let mode = 'brush';
-    let currentSticker = null;
-    let painting = false;
+    const levels = [
+      {
+        name: "👑 Coroană",
+        colors: { 1: "#ffd700", 2: "#ff1493", 3: "#00bfff", 4: "#ff8c00" },
+        grid: [,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+          [0,0,0,0,0,0,0,0,0,0,0,0]
+        ]
+      },
+      {
+        name: "🐱 Pisicuță",
+        colors: { 1: "#ffb6c1", 2: "#333333", 3: "#ff69b4", 4: "#87cefa", 5: "#f5f5f5" },
+        grid: [,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+          [0,0,0,2,2,2,2,2,2,0,0,0]
+        ]
+      },
+      {
+        name: "🦄 Unicorn",
+        colors: { 1: "#ffd700", 2: "#ff69b4", 3: "#9370db", 4: "#00ced1", 5: "#222222", 6: "#fff0f5" },
+        grid: [,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+          [0,0,0,6,6,6,0,0,0,0,0,0]
+        ]
+      },
+      {
+        name: "💖 Inimioară",
+        colors: { 1: "#ff1493", 2: "#ff69b4", 3: "#ffb6c1", 4: "#ffffff" },
+        grid: [,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+          [0,0,0,0,0,1,1,0,0,0,0,0]
+        ]
+      },
+      {
+        name: "🧁 Brioșă",
+        colors: { 1: "#ff0000", 2: "#ff69b4", 3: "#ffb6c1", 4: "#00bfff", 5: "#d2691e", 6: "#f4a460" },
+        grid: [,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+          [0,0,0,5,6,5,6,5,6,0,0,0]
+        ]
+      }
+    ];
+
+    let currentLevel = 0;
+    let selectedNum = 1;
+    let glitterOn = false;
+    let isDrawing = false;
+    let filledState = [];
     let bgIndex = 0;
-    const bgs = ['#ffffff', '#fff0f6', '#f0f8ff', '#fffbe6', '#f3e8ff'];
+    const bgs = ["linear-gradient(135deg, #ffe6f2, #e6f0ff)", "linear-gradient(135deg, #fff3bf, #ffdeeb)", "linear-gradient(135deg, #e3fafc, #f3d9fa)"];
 
-    const paletteDiv = document.getElementById('palette');
-    colors.forEach((c, i) => {
-      const s = document.createElement('div');
-      s.className = 'swatch' + (i === 0 ? ' selected' : '');
-      s.style.background = c;
-      s.onclick = () => {
-        document.querySelectorAll('.swatch').forEach(el => el.classList.remove('selected'));
-        s.classList.add('selected');
-        currentColor = c;
-        if (mode === 'sticker' || mode === 'eraser') setMode('brush');
-      };
-      paletteDiv.appendChild(s);
-    });
-
-    function setMode(m) {
-      mode = m;
-      currentSticker = null;
-      ['brushBtn','glitterBtn','eraserBtn'].forEach(id => document.getElementById(id).classList.remove('active'));
-      if (m === 'brush') document.getElementById('brushBtn').classList.add('active');
-      if (m === 'glitter') document.getElementById('glitterBtn').classList.add('active');
-      if (m === 'eraser') document.getElementById('eraserBtn').classList.add('active');
+    function initTabs() {
+      const tabs = document.getElementById('levelTabs');
+      tabs.innerHTML = '';
+      levels.forEach((lvl, i) => {
+        const b = document.createElement('button');
+        b.textContent = lvl.name;
+        if (i === currentLevel) b.classList.add('selected');
+        b.onclick = () => loadLevel(i);
+        tabs.appendChild(b);
+      });
     }
 
-    function setSticker(emoji) {
-      mode = 'sticker';
-      currentSticker = emoji;
-      ['brushBtn','glitterBtn','eraserBtn'].forEach(id => document.getElementById(id).classList.remove('active'));
+    function loadLevel(idx) {
+      currentLevel = idx;
+      const lvl = levels[idx];
+      filledState = lvl.grid.map(row => row.map(() => false));
+      selectedNum = Number(Object.keys(lvl.colors)[0]);
+      initTabs();
+      renderPalette();
+      renderGrid();
     }
 
-    function getPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: (clientX - rect.left) * (canvas.width / rect.width),
-        y: (clientY - rect.top) * (canvas.height / rect.height)
-      };
+    function renderPalette() {
+      const pal = document.getElementById('palette');
+      pal.innerHTML = '';
+      const lvl = levels[currentLevel];
+      Object.entries(lvl.colors).forEach(([numStr, color]) => {
+        const num = Number(numStr);
+        const btn = document.createElement('div');
+        btn.className = 'num-btn' + (num === selectedNum ? ' selected' : '');
+        btn.style.background = color;
+        btn.textContent = num;
+        let remaining = 0;
+        lvl.grid.forEach((r, ri) => r.forEach((val, ci) => { if (val === num && !filledState[ri][ci]) remaining++; }));
+        if (remaining === 0) btn.classList.add('done');
+        btn.onclick = () => { selectedNum = num; renderPalette(); };
+        pal.appendChild(btn);
+      });
     }
 
-    function startDraw(e) {
-      const pos = getPos(e);
-      if (mode === 'sticker' && currentSticker) {
-        ctx.font = '36px serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(currentSticker, pos.x, pos.y);
-        return;
-      }
-      painting = true;
-      draw(e);
-    }
+    function renderGrid() {
+      const gridEl = document.getElementById('pixelGrid');
+      const lvl = levels[currentLevel];
+      const rows = lvl.grid.length;
+      const cols = lvl.grid[0].length;
+      const maxSize = Math.min(window.innerWidth - 24, window.innerHeight - 210);
+      const cellSize = Math.floor(maxSize / Math.max(rows, cols));
+      gridEl.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
+      gridEl.style.gridTemplateRows = `repeat(${rows}, ${cellSize}px)`;
+      gridEl.innerHTML = '';
 
-    function endDraw() { painting = false; ctx.beginPath(); }
-
-    function draw(e) {
-      if (!painting) return;
-      const pos = getPos(e);
-      const size = document.getElementById('brushSize').value;
-      if (mode === 'glitter') {
-        for (let i = 0; i < 8; i++) {
-          const ox = (Math.random() - 0.5) * size * 2;
-          const oy = (Math.random() - 0.5) * size * 2;
-          ctx.fillStyle = Math.random() > 0.3 ? currentColor : '#fffacd';
-          ctx.beginPath();
-          ctx.arc(pos.x + ox, pos.y + oy, Math.random() * 2.5 + 1, 0, Math.PI * 2);
-          ctx.fill();
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const val = lvl.grid[r][c];
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+          if (val !== 0) {
+            if (filledState[r][c]) {
+              cell.style.backgroundColor = lvl.colors[val];
+              cell.classList.add('filled');
+              if (glitterOn) cell.classList.add('glitter');
+            } else {
+              cell.textContent = val;
+              if (val === selectedNum) cell.style.backgroundColor = '#fff9db';
+            }
+          }
+          gridEl.appendChild(cell);
         }
-      } else {
-        ctx.lineWidth = size;
-        ctx.lineCap = 'round';
-        ctx.strokeStyle = mode === 'eraser' ? bgs[bgIndex] : currentColor;
-        ctx.lineTo(pos.x, pos.y);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
       }
     }
 
-    canvas.addEventListener('mousedown', startDraw);
-    canvas.addEventListener('mouseup', endDraw);
-    canvas.addEventListener('mousemove', draw);
-    canvas.addEventListener('touchstart', startDraw);
-    canvas.addEventListener('touchend', endDraw);
-    canvas.addEventListener('touchmove', draw);
-
-    function clearCanvas() {
-      ctx.fillStyle = bgs[bgIndex];
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-    }
-
-    function changeBg() {
-      bgIndex = (bgIndex + 1) % bgs.length;
-      canvas.style.background = bgs[bgIndex];
-    }
-
-    function drawTemplate(type) {
-      clearCanvas();
-      ctx.strokeStyle = '#333';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      if (type === 'princess') {
-        ctx.arc(180, 120, 40, 0, Math.PI * 2); // Cap
-        ctx.moveTo(150, 85); ctx.lineTo(165, 60); ctx.lineTo(180, 80); ctx.lineTo(195, 60); ctx.lineTo(210, 85); ctx.closePath(); // Coroana
-        ctx.moveTo(155, 160); ctx.lineTo(205, 160); ctx.lineTo(250, 340); ctx.lineTo(110, 340); ctx.closePath(); // Rochie
-        ctx.moveTo(140, 110); ctx.arc(140, 110, 25, 0.5, 2.5); // Par stanga
-        ctx.moveTo(220, 110); ctx.arc(220, 110, 25, 0.6, 2.6); // Par dreapta
-      } else if (type === 'cat') {
-        ctx.arc(180, 170, 65, 0, Math.PI * 2); // Cap
-        ctx.moveTo(125, 130); ctx.lineTo(120, 70); ctx.lineTo(165, 110); // Ureche S
-        ctx.moveTo(235, 130); ctx.lineTo(240, 70); ctx.lineTo(195, 110); // Ureche D
-        ctx.moveTo(155, 160); ctx.arc(155, 160, 8, 0, Math.PI * 2); // Ochi S
-        ctx.moveTo(205, 160); ctx.arc(205, 160, 8, 0, Math.PI * 2); // Ochi D
-        ctx.moveTo(175, 180); ctx.lineTo(185, 180); ctx.lineTo(180, 188); ctx.closePath(); // Nas
-        ctx.moveTo(140, 235); ctx.quadraticCurveTo(110, 330, 180, 330); ctx.quadraticCurveTo(250, 330, 220, 235); // Corp
-      } else if (type === 'unicorn') {
-        ctx.arc(180, 190, 60, 0, Math.PI * 2); // Cap
-        ctx.moveTo(165, 132); ctx.lineTo(180, 50); ctx.lineTo(195, 132); ctx.closePath(); // Corn
-        ctx.moveTo(135, 145); ctx.lineTo(120, 105); ctx.lineTo(155, 135); // Ureche S
-        ctx.moveTo(225, 145); ctx.lineTo(240, 105); ctx.lineTo(205, 135); // Ureche D
-        ctx.moveTo(160, 185); ctx.arc(160, 185, 7, 0, Math.PI * 2);
-        ctx.moveTo(200, 185); ctx.arc(200, 185, 7, 0, Math.PI * 2);
-      } else if (type === 'butterfly') {
-        ctx.ellipse(180, 210, 12, 85, 0, 0, Math.PI * 2); // Corp
-        ctx.moveTo(170, 180); ctx.bezierCurveTo(60, 80, 50, 220, 170, 210); // Aripa stanga sus
-        ctx.moveTo(190, 180); ctx.bezierCurveTo(300, 80, 310, 220, 190, 210); // Aripa dreapta sus
-        ctx.moveTo(170, 215); ctx.bezierCurveTo(70, 230, 90, 330, 170, 250); // Aripa stanga jos
-        ctx.moveTo(190, 215); ctx.bezierCurveTo(290, 230, 270, 330, 190, 250); // Aripa dreapta jos
-      } else if (type === 'cupcake') {
-        ctx.moveTo(120, 220); ctx.lineTo(240, 220); ctx.lineTo(220, 330); ctx.lineTo(140, 330); ctx.closePath(); // Baza
-        ctx.moveTo(110, 220); ctx.bezierCurveTo(100, 130, 260, 130, 250, 220); // Crema
-        ctx.moveTo(180, 135); ctx.arc(180, 120, 15, 0, Math.PI * 2); // Cireasa
+    function paintCell(r, c) {
+      const lvl = levels[currentLevel];
+      const val = lvl.grid[r][c];
+      if (val === selectedNum && !filledState[r][c]) {
+        filledState[r][c] = true;
+        renderGrid();
+        renderPalette();
+        checkWin();
       }
-      ctx.stroke();
     }
+
+    const gridEl = document.getElementById('pixelGrid');
+    gridEl.addEventListener('pointerdown', (e) => {
+      isDrawing = true;
+      const target = document.elementFromPoint(e.clientX, e.clientY);
+      if (target && target.dataset.r !== undefined) paintCell(Number(target.dataset.r), Number(target.dataset.c));
+    });
+    gridEl.addEventListener('pointermove', (e) => {
+      if (!isDrawing) return;
+      const target = document.elementFromPoint(e.clientX, e.clientY);
+      if (target && target.dataset.r !== undefined) paintCell(Number(target.dataset.r), Number(target.dataset.c));
+    });
+    window.addEventListener('pointerup', () => { isDrawing = false; });
+
+    function checkWin() {
+      const lvl = levels[currentLevel];
+      const allDone = lvl.grid.every((row, r) => row.every((val, c) => val === 0 || filledState[r][c]));
+      if (allDone) setTimeout(() => alert('🎉 Bravo, Tamarica! Ai terminat desenul perfect!'), 150);
+    }
+
+    function toggleGlitter() {
+      glitterOn = !glitterOn;
+      const btn = document.getElementById('glitterBtn');
+      btn.textContent = glitterOn ? '✨ Sclipici: PORNIT' : '✨ Sclipici: OPRIT';
+      btn.classList.toggle('active', glitterOn);
+      renderGrid();
+    }
+
+    function useHint() {
+      const lvl = levels[currentLevel];
+      for (let r = 0; r < lvl.grid.length; r++) {
+        for (let c = 0; c < lvl.grid[0].length; c++) {
+          if (lvl.grid[r][c] === selectedNum && !filledState[r][c]) {
+            paintCell(r, c);
+            return;
+          }
+        }
+      }
+    }
+
+    function resetLevel() { loadLevel(currentLevel); }
+    function changeBg() { bgIndex = (bgIndex + 1) % bgs.length; document.body.style.background = bgs[bgIndex]; }
 
     function saveArt() {
-      const link = document.createElement('a');
-      link.download = 'desen-tamarica.png';
-      link.href = canvas.toDataURL();
-      link.click();
+      const lvl = levels[currentLevel];
+      const rows = lvl.grid.length, cols = lvl.grid[0].length, size = 30;
+      const c = document.createElement('canvas');
+      c.width = cols * size; c.height = rows * size;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      for (let r = 0; r < rows; r++) {
+        for (let col = 0; col < cols; col++) {
+          const val = lvl.grid[r][col];
+          if (val !== 0 && filledState[r][col]) {
+            ctx.fillStyle = lvl.colors[val];
+            ctx.fillRect(col * size, r * size, size, size);
+          }
+        }
+      }
+      const a = document.createElement('a');
+      a.download = `tamarica-${lvl.name}.png`;
+      a.href = c.toDataURL();
+      a.click();
     }
 
     let audioCtx = null, isPlaying = false, musicTimer = null;
     function toggleMusic() {
       const btn = document.getElementById('musicBtn');
-      if (isPlaying) {
-        clearInterval(musicTimer);
-        isPlaying = false;
-        btn.classList.remove('active');
-        return;
-      }
+      if (isPlaying) { clearInterval(musicTimer); isPlaying = false; btn.classList.remove('active'); return; }
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      isPlaying = true;
-      btn.classList.add('active');
+      isPlaying = true; btn.classList.add('active');
       const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
       let idx = 0;
       musicTimer = setInterval(() => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = notes[idx % notes.length];
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.value = notes[idx % notes.length];
         gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.8);
-        idx++;
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.8); idx++;
       }, 650);
     }
 
-    drawTemplate('princess');
+    window.addEventListener('resize', renderGrid);
+    loadLevel(0);
   </script>
 </body>
 </html>

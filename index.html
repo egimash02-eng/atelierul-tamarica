@@ -5,55 +5,78 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#ff4da6">
-  <title>Atelierul Tamaricăi - 28 Culori & Mozart</title>
+  <meta name="theme-color" content="#ff3399">
+  <title>Atelierul Tamaricăi - 54 Desene & 28 Culori</title>
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
-    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: #ffe6f2; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
-    header { background: linear-gradient(90deg, #ff3399, #ff66b2); color: white; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.18); flex-shrink: 0; }
-    header h1 { margin: 0; font-size: 0.95rem; }
-    .top-btns { display: flex; gap: 4px; }
-    button { border: none; border-radius: 9px; padding: 5px 8px; font-weight: bold; font-size: 0.74rem; cursor: pointer; background: white; color: #ff3399; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: #fff0f6; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+    header { background: linear-gradient(90deg, #ff1493, #ff66b2); color: white; padding: 6px 8px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); flex-shrink: 0; gap: 4px; }
+    header h1 { margin: 0; font-size: 0.9rem; white-space: nowrap; }
+    .top-btns { display: flex; gap: 4px; align-items: center; }
+    button { border: none; border-radius: 8px; padding: 5px 7px; font-weight: bold; font-size: 0.72rem; cursor: pointer; background: white; color: #ff1493; box-shadow: 0 1px 3px rgba(0,0,0,0.18); }
     button:active { transform: scale(0.95); }
     button.active { background: #ffe066; color: #222; }
-    .templates { display: flex; gap: 5px; padding: 5px 7px; overflow-x: auto; background: #fff5fa; border-bottom: 1px solid #ffcce6; flex-shrink: 0; }
-    .templates button { flex-shrink: 0; background: #ffe6f2; border: 1px solid #ff99cc; }
-    .templates button.selected { background: #ff3399; color: white; }
-    .grid-wrap { flex: 1; display: flex; justify-content: center; align-items: center; padding: 3px; overflow: auto; background: #fff0f6; }
-    #pixelGrid { display: grid; background: white; border: 2px solid #ff66b2; box-shadow: 0 2px 10px rgba(0,0,0,0.12); touch-action: none; margin: auto; }
-    .cell { border: 0.5px solid #d5d5d5; display: flex; justify-content: center; align-items: center; font-weight: 800; color: #444; font-size: 0.54rem; cursor: pointer; }
-    .cell.filled { border-color: rgba(0,0,0,0.05); }
-    .cell.glitter { background-image: radial-gradient(circle, rgba(255,255,255,0.95) 15%, transparent 20%), radial-gradient(circle, rgba(255,255,255,0.8) 12%, transparent 18%); background-size: 9px 9px; background-position: 0 0, 4px 4px; }
-    .controls { background: white; padding: 6px 8px 10px; border-top-left-radius: 16px; border-top-right-radius: 16px; box-shadow: 0 -2px 10px rgba(0,0,0,0.12); display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
-    .palette-row { display: flex; gap: 6px; overflow-x: auto; padding: 3px 2px; }
-    .num-btn { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 0 0 1px #888; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 0.82rem; text-shadow: 0 0 3px #fff, 0 0 3px #fff; color: #111; }
-    .num-btn.selected { transform: scale(1.15); box-shadow: 0 0 0 3px #ff3399; }
-    .num-btn.done { opacity: 0.28; }
-    .tools-row { display: flex; gap: 5px; justify-content: space-between; }
-    .tools-row button { flex: 1; background: #f8f0f5; color: #333; padding: 6px 3px; font-size: 0.72rem; }
-    .tools-row button.active { background: #ffe066; color: #111; border: 1px solid #f59f00; }
+    .sub-bar { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; background: #ffe6f2; border-bottom: 1px solid #ffb3d9; flex-shrink: 0; font-size: 0.78rem; font-weight: bold; color: #a61e4d; }
+    .grid-wrap { flex: 1; width: 100%; display: flex; justify-content: center; align-items: center; padding: 0; overflow: auto; background: #ffffff; }
+    #pixelGrid { display: grid; background: white; touch-action: none; margin: auto; }
+    .cell { border: 0.5px solid #dcdcdc; display: flex; justify-content: center; align-items: center; font-weight: 800; color: #444; font-size: 0.48rem; cursor: pointer; }
+    .cell.filled { border-color: rgba(0,0,0,0.04); }
+    .cell.glitter { background-image: radial-gradient(circle, rgba(255,255,255,0.95) 16%, transparent 22%), radial-gradient(circle, rgba(255,255,255,0.8) 14%, transparent 20%); background-size: 8px 8px; background-position: 0 0, 4px 4px; }
+    .controls { background: white; padding: 5px 7px 8px; border-top: 2px solid #ffb3d9; display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+    .palette-row { display: flex; gap: 5px; overflow-x: auto; padding: 2px; }
+    .num-btn { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 0 0 1px #888; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 0.78rem; text-shadow: 0 0 3px #fff, 0 0 3px #fff; color: #111; }
+    .num-btn.selected { transform: scale(1.15); box-shadow: 0 0 0 3px #ff1493; }
+    .num-btn.done { opacity: 0.25; }
+    .tools-row { display: flex; gap: 4px; justify-content: space-between; }
+    .tools-row button { flex: 1; background: #fff0f6; color: #333; padding: 6px 2px; font-size: 0.7rem; border: 1px solid #ffcce6; }
+    .tools-row button.active { background: #ffe066; color: #111; border-color: #f59f00; }
+    #galleryModal { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 99; display: none; flex-direction: column; padding: 12px; }
+    .modal-box { background: #fff5fa; border-radius: 16px; flex: 1; display: flex; flex-direction: column; overflow: hidden; border: 3px solid #ff3399; }
+    .modal-head { background: #ff3399; color: white; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+    .cat-tabs { display: flex; gap: 5px; padding: 8px; overflow-x: auto; background: #ffe6f2; flex-shrink: 0; }
+    .cat-tabs button { flex-shrink: 0; background: white; color: #d6336c; }
+    .cat-tabs button.selected { background: #ff1493; color: white; }
+    .gallery-grid { flex: 1; overflow-y: auto; padding: 10px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; align-content: start; }
+    .card { background: white; border: 2px solid #ffb3d9; border-radius: 12px; padding: 10px 8px; text-align: center; font-weight: bold; font-size: 0.82rem; color: #333; box-shadow: 0 2px 5px rgba(0,0,0,0.08); cursor: pointer; }
+    .card.active-card { border-color: #ff1493; background: #fff0f6; }
+    .card span { display: block; font-size: 1.5rem; margin-bottom: 4px; }
   </style>
 </head>
 <body>
   <header>
-    <h1>👑 Atelierul Tamaricăi</h1>
+    <h1>👑 Tamarica</h1>
     <div class="top-btns">
-      <button id="musicBtn" onclick="cycleMusic()">🎼 Mozart: OFF</button>
-      <button onclick="resetLevel()">🔄 Reset</button>
-      <button onclick="saveArt()" style="background:#ffe066;color:#222;">💾 Salvează</button>
+      <button onclick="openGallery()" style="background:#ffe066;color:#222;">📚 Galerie (54)</button>
+      <button id="musicBtn" onclick="cycleMusic()">🎼 Mozart</button>
+      <button onclick="saveArt()">💾</button>
     </div>
   </header>
 
-  <div class="templates" id="levelTabs"></div>
-  <div class="grid-wrap"><div id="pixelGrid"></div></div>
+  <div class="sub-bar">
+    <span id="sceneTitle">👸 Prințesa Regală</span>
+    <span id="progressText">0%</span>
+  </div>
+
+  <div class="grid-wrap" id="gridWrap"><div id="pixelGrid"></div></div>
 
   <div class="controls">
     <div class="palette-row" id="palette"></div>
     <div class="tools-row">
       <button id="glitterBtn" onclick="toggleGlitter()">✨ Sclipici</button>
-      <button id="hintBtn" onclick="useHint()">💡 Indiciu</button>
-      <button onclick="toggleZoom()">🔍 Zoom + / -</button>
-      <button onclick="changeBg()">🎨 Fundal</button>
+      <button onclick="useHint()">💡 Indiciu</button>
+      <button onclick="toggleZoom()">🔍 Zoom</button>
+      <button onclick="resetLevel()">🔄 Reset</button>
+    </div>
+  </div>
+
+  <div id="galleryModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>🎨 Alege din 54 de Desene</span>
+        <button onclick="closeGallery()">✖ Închide</button>
+      </div>
+      <div class="cat-tabs" id="catTabs"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
     </div>
   </div>
   <script>
@@ -67,131 +90,196 @@
       25: "#ffffff", 26: "#d3d3d3", 27: "#483d8b", 28: "#222222"
     };
 
-    const scenes = [
-      { name: "🦄 Unicorn & Curcubeu", type: "unicorn" },
-      { name: "👸 Prințesa Basmelor", type: "princess" },
-      { name: "🐱 Pisicuță în Spațiu", type: "spacecat" },
-      { name: "🏰 Castelul Fermecat", type: "castle" },
-      { name: "🍭 Lumea Dulciurilor", type: "candy" }
-    ];
+    const CATEGORIES = {
+      "👸 Prințese": [
+        ["👸", "Prințesa Roz", "princess", 1, 5], ["👑", "Regina Gheții", "princess", 13, 17],
+        ["🌸", "Prințesa Florilor", "princess", 2, 19], ["💜", "Prințesa Lavandă", "princess", 9, 10],
+        ["☀️", "Prințesa Soarelui", "princess", 5, 6], ["🦋", "Prințesa Fluturilor", "princess", 17, 11],
+        ["🌹", "Prințesa Trandafir", "princess", 8, 21], ["⭐", "Prințesa Stelelor", "princess", 12, 5],
+        ["🍑", "Prințesa Piersică", "princess", 7, 3]
+      ],
+      "💃 Păpuși & Modă": [
+        ["💃", "Păpușă Glam", "doll", 1, 9], ["👗", "Rochie de Bal", "doll", 13, 5],
+        ["🎀", "Păpușă Kawaii", "doll", 2, 14], ["👠", "Modă Paris", "doll", 8, 28],
+        ["👜", "Stil Pastel", "doll", 11, 18], ["💄", "Păpușă Pop Star", "doll", 10, 17],
+        ["👒", "Vacanță la Mare", "doll", 6, 13], ["💎", "Păpușă Diamant", "doll", 17, 25],
+        ["🩰", "Balerina Roz", "doll", 3, 2]
+      ],
+      "🐱 Animale": [
+        ["🐱", "Pisicuță Regală", "cat", 1, 14], ["🐶", "Cățeluș Jucăuș", "cat", 23, 13],
+        ["🐰", "Iepuraș de Pluș", "cat", 3, 11], ["🐼", "Ursuleț Panda", "cat", 28, 19],
+        ["🦊", "Vulpiță Veselă", "cat", 6, 21], ["🐨", "Koala Somnoros", "cat", 26, 17],
+        ["🐯", "Tigrișor Curajos", "cat", 5, 7], ["🦁", "Pui de Leu", "cat", 6, 5],
+        ["🐸", "Broscuță Prinț", "cat", 19, 5]
+      ],
+      "🦄 Fantezie": [
+        ["🦄", "Unicorn Curcubeu", "unicorn", 1, 13], ["🧚", "Zâna Pădurii", "fairy", 19, 5],
+        ["🧜‍♀️", "Sirena Oceanului", "mermaid", 17, 9], ["🐉", "Dragon Prietenos", "unicorn", 10, 18],
+        ["🧚‍♀️", "Zâna Nopții", "fairy", 12, 14], ["🧜‍♀️", "Sirena Coral", "mermaid", 7, 13],
+        ["🦄", "Pegas Înaripat", "unicorn", 14, 5], ["✨", "Spiritul Magic", "fairy", 11, 17],
+        ["🌈", "Magia Norilor", "unicorn", 2, 16]
+      ],
+      "🍭 Dulciuri & Flori": [
+        ["🧁", "Brioșă cu Cireșe", "candy", 1, 13], ["🍦", "Înghețată Triplă", "candy", 2, 18],
+        ["🍭", "Acadea Spirală", "candy", 8, 5], ["🍩", "Gogoașă Glazurată", "candy", 10, 14],
+        ["🎂", "Tort Festiv", "candy", 1, 5], ["🌸", "Buchet Cireș", "flower", 2, 20],
+        ["🌻", "Floarea Soarelui", "flower", 5, 13], ["🌹", "Trandafir Magic", "flower", 8, 19],
+        ["🌷", "Grădina Lalelelor", "flower", 10, 17]
+      ],
+      "🏰 Castele": [
+        ["🏰", "Castelul Roz", "castle", 1, 14], ["🌌", "Castelul Nopții", "castle", 12, 5],
+        ["❄️", "Palatul de Gheață", "castle", 13, 15], ["🌅", "Castel la Apus", "castle", 6, 9],
+        ["🌿", "Castelul din Pădure", "castle", 21, 5], ["🚀", "Pisică Astronaut", "space", 12, 17],
+        ["🪐", "Planeta Dulce", "space", 10, 5], ["🦋", "Fluture Gigant", "butterfly", 1, 13],
+        ["🦚", "Păun Regal", "butterfly", 17, 19]
+      ]
+    };
 
-    function buildFullGrid(type) {
-      const R = 26, C = 22;
+    const ALL_SCENES = [];
+    Object.entries(CATEGORIES).forEach(([cat, items]) => {
+      items.forEach(([icon, title, shape, c1, c2]) => ALL_SCENES.push({ cat, icon, title, shape, c1, c2 }));
+    });
+
+    function generateBigArt(scene) {
+      const R = 38, C = 28;
       const g = Array.from({ length: R }, () => Array(C).fill(15));
-      if (type === "unicorn") {
-        for (let r = 0; r < R; r++) {
-          for (let c = 0; c < C; c++) {
-            if (r < 5) g[r][c] = (r + c) % 5 === 0 ? 5 : 14;
-            else if (r < 11) g[r][c] = [8, 6, 5, 19, 13, 9][(r + c) % 6];
-            else if (r < 19) g[r][c] = (c % 4 === 0) ? 11 : 4;
-            else g[r][c] = (c % 2 === 0) ? 19 : 20;
+      const { shape, c1, c2 } = scene;
+
+      // Fundal complex multicolor pe tot ecranul
+      for (let r = 0; r < R; r++) {
+        for (let c = 0; c < C; c++) {
+          const band = Math.floor(r / 6);
+          const wave = (r + Math.floor(c / 2)) % 4;
+          if (shape === "space") {
+            const st = (r * 11 + c * 17) % 23;
+            g[r][c] = st === 0 ? 5 : (st === 1 ? 13 : (st === 2 ? 2 : (band % 2 === 0 ? 12 : 27)));
+          } else if (r < 8) {
+            g[r][c] = (r + c) % 7 === 0 ? 5 : (wave === 0 ? 14 : 15);
+          } else if (r < 28) {
+            g[r][c] = [4, 15, 11, 14][(band + wave) % 4];
+          } else {
+            g[r][c] = (r + c) % 3 === 0 ? 21 : ((c % 2 === 0) ? 19 : 20);
           }
         }
-        for (let c = 1; c < 8; c++) { g[18][c] = 25; g[19][c] = 26; }
-        for (let c = 14; c < 21; c++) { g[18][c] = 25; g[19][c] = 26; }
-        g[2][10]=5; g[3][10]=6; g[4][9]=5; g[4][10]=6; g[4][11]=5;
-        for (let r = 5; r <= 12; r++) for (let c = 7; c <= 14; c++) g[r][c] = 25;
-        g[7][9] = 28; g[7][12] = 28; g[8][9] = 16; g[8][12] = 16;
-        g[10][8] = 2; g[10][13] = 2; g[11][10] = 1; g[11][11] = 1;
-        for (let r = 5; r <= 15; r++) { g[r][6] = (r % 2 === 0) ? 1 : 10; g[r][15] = (r % 2 === 0) ? 17 : 9; }
-        for (let r = 13; r <= 20; r++) for (let c = 8; c <= 13; c++) g[r][c] = (r === 16 || r === 17) ? 3 : 25;
-        for (let r = 21; r <= 23; r++) { g[r][8]=25; g[r][9]=25; g[r][12]=25; g[r][13]=25; }
-        g[24][8]=5; g[24][9]=6; g[24][12]=5; g[24][13]=6;
-        [2, 5, 11, 16, 19].forEach((fc, i) => { g[22][fc] = (i % 2 === 0) ? 1 : 7; g[23][fc] = 21; });
-      } else if (type === "princess") {
-        for (let r = 0; r < R; r++) {
-          for (let c = 0; c < C; c++) {
-            if (r < 12) g[r][c] = (r * 3 + c) % 7 === 0 ? 5 : (r < 6 ? 14 : 15);
-            else if (r < 21) g[r][c] = (c % 3 === 0) ? 4 : 11;
-            else g[r][c] = (r + c) % 2 === 0 ? 19 : 21;
+      }
+
+      // Elemente decorative in colturi (soare / stele / nori)
+      for (let r = 1; r <= 4; r++) for (let c = 1; c <= 4; c++) g[r][c] = (r + c) % 2 === 0 ? 5 : 6;
+      for (let c = 19; c <= 25; c++) { g[3][c] = 25; g[4][c] = 26; }
+
+      // Subiect central mare si detaliat
+      if (shape === "princess" || shape === "doll" || shape === "fairy") {
+        // Coroana / palarie
+        for (let c = 11; c <= 16; c++) g[5][c] = 5;
+        g[4][11]=c1; g[4][13]=5; g[4][14]=5; g[4][16]=c1;
+        // Aripi daca e zana
+        if (shape === "fairy") {
+          for (let r = 13; r <= 24; r++) {
+            for (let c = 2; c <= 8; c++) g[r][c] = [17, 18, 11, 14][(r + c) % 4];
+            for (let c = 19; c <= 25; c++) g[r][c] = [17, 18, 11, 14][(r + c) % 4];
           }
         }
-        g[2][9]=5; g[2][11]=5; g[3][8]=5; g[3][9]=1; g[3][10]=5; g[3][11]=13; g[3][12]=5;
-        for (let r = 4; r <= 11; r++) for (let c = 6; c <= 15; c++) g[r][c] = (c < 8 || c > 13) ? 6 : 22;
-        g[4][8]=5; g[4][9]=6; g[4][10]=5; g[4][11]=6; g[4][12]=5; g[4][13]=6;
-        g[7][9]=28; g[7][12]=28; g[8][8]=2; g[8][13]=2; g[9][10]=8; g[9][11]=8;
-        for (let r = 11; r <= 22; r++) {
-          const span = Math.min(8, Math.floor((r - 9) * 0.7));
-          for (let c = 10 - span; c <= 11 + span; c++) {
-            if (r < 14) g[r][c] = (c === 10 || c === 11) ? 5 : 1;
-            else g[r][c] = [1, 2, 3, 9, 10, 17, 5][(r + c) % 7];
+        // Par lung si fata
+        for (let r = 6; r <= 16; r++) for (let c = 8; c <= 19; c++) g[r][c] = (c < 11 || c > 16) ? 24 : 22;
+        for (let c = 10; c <= 17; c++) g[6][c] = 6;
+        g[10][11]=28; g[10][16]=28; g[11][11]=c2; g[11][16]=c2;
+        g[12][10]=2; g[12][17]=2; g[13][13]=8; g[13][14]=8;
+        // Rochie ampla cu 12 culori
+        for (let r = 16; r <= 32; r++) {
+          const w = Math.min(11, Math.floor((r - 14) * 0.65));
+          for (let c = 13 - w; c <= 14 + w; c++) {
+            if (r < 19) g[r][c] = (c === 13 || c === 14) ? 5 : c1;
+            else g[r][c] = [c1, c2, 3, 5, 9, 10, 17, 25][(r + c) % 8];
           }
         }
-        g[12][6]=22; g[13][5]=22; g[12][15]=22; g[13][16]=22;
-        g[10][17]=5; g[11][17]=1; g[12][17]=5; g[9][17]=13;
-      } else if (type === "spacecat") {
-        for (let r = 0; r < R; r++) {
-          for (let c = 0; c < C; c++) {
-            const v = (r * 7 + c * 13) % 19;
-            g[r][c] = v === 0 ? 5 : (v === 1 ? 13 : (v === 2 ? 10 : (r % 2 === 0 ? 12 : 27)));
+        // Picioare si pantofi
+        for (let r = 33; r <= 35; r++) { g[r][11]=22; g[r][12]=22; g[r][15]=22; g[r][16]=22; }
+        g[36][10]=c1; g[36][11]=c1; g[36][12]=c1; g[36][15]=c1; g[36][16]=c1; g[36][17]=c1;
+      } else if (shape === "cat" || shape === "space") {
+        for (let r = 7; r <= 18; r++) for (let c = 7; c <= 20; c++) g[r][c] = shape === "space" ? 14 : 25;
+        g[5][8]=24; g[6][8]=c1; g[6][9]=24; g[5][19]=24; g[6][19]=c1; g[6][18]=24;
+        for (let r = 9; r <= 16; r++) for (let c = 9; c <= 18; c++) g[r][c] = 25;
+        g[11][11]=28; g[11][16]=28; g[12][11]=c2; g[12][16]=c2;
+        g[13][13]=1; g[13][14]=1; g[14][10]=3; g[14][17]=3;
+        for (let r = 19; r <= 31; r++) for (let c = 8; c <= 19; c++) g[r][c] = [c1, c2, 25, 5, 11][(r + c) % 5];
+        for (let r = 32; r <= 35; r++) { g[r][10]=25; g[r][11]=25; g[r][16]=25; g[r][17]=25; }
+      } else if (shape === "unicorn" || shape === "mermaid" || shape === "butterfly") {
+        for (let r = 5; r <= 32; r++) {
+          for (let c = 4; c <= 23; c++) {
+            const dist = Math.abs(r - 18) + Math.abs(c - 13.5);
+            if (dist < 14) g[r][c] = [c1, c2, 5, 9, 17, 25, 3, 10][(r * 2 + c) % 8];
           }
         }
-        for (let r = 2; r <= 5; r++) for (let c = 2; c <= 5; c++) g[r][c] = (r + c) % 2 === 0 ? 6 : 7;
-        g[3][1]=5; g[3][6]=5;
-        for (let r = 18; r <= 22; r++) for (let c = 15; c <= 19; c++) g[r][c] = (r % 2 === 0) ? 17 : 18;
-        for (let r = 5; r <= 14; r++) for (let c = 6; c <= 15; c++) g[r][c] = (r === 5 || r === 14 || c === 6 || c === 15) ? 14 : 15;
-        g[6][8]=24; g[6][13]=24; g[7][8]=2; g[7][13]=2;
-        for (let r = 8; r <= 12; r++) for (let c = 8; c <= 13; c++) g[r][c] = 25;
-        g[9][9]=28; g[9][12]=28; g[10][10]=1; g[10][11]=1; g[11][8]=3; g[11][13]=3;
-        for (let r = 15; r <= 21; r++) for (let c = 7; c <= 14; c++) g[r][c] = (r === 17) ? 1 : ((c === 10 || c === 11) ? 5 : 26);
-        g[22][8]=7; g[22][9]=7; g[22][12]=7; g[22][13]=7;
-      } else if (type === "castle") {
-        for (let r = 0; r < R; r++) {
-          for (let c = 0; c < C; c++) {
-            if (r < 9) g[r][c] = (r + c) % 6 === 0 ? 5 : 16;
-            else if (r < 17) g[r][c] = (r % 2 === 0) ? 14 : 11;
-            else if (r < 22) g[r][c] = (c % 2 === 0) ? 19 : 20;
-            else g[r][c] = (c % 3 === 0) ? 13 : 17;
-          }
-        }
-        for (let r = 3; r <= 7; r++) for (let c = 9; c <= 12; c++) g[r][c] = 1;
-        for (let r = 6; r <= 9; r++) { for (let c = 3; c <= 6; c++) g[r][c] = 10; for (let c = 15; c <= 18; c++) g[r][c] = 10; }
-        g[2][10]=5; g[2][11]=5; g[5][4]=5; g[5][16]=5;
-        for (let r = 8; r <= 20; r++) for (let c = 7; c <= 14; c++) g[r][c] = (r + c) % 3 === 0 ? 3 : 4;
-        for (let r = 10; r <= 20; r++) { for (let c = 3; c <= 6; c++) g[r][c] = 25; for (let c = 15; c <= 18; c++) g[r][c] = 25; }
-        g[11][10]=13; g[11][11]=13; g[12][4]=5; g[12][16]=5;
-        for (let r = 16; r <= 20; r++) for (let c = 9; c <= 12; c++) g[r][c] = (r === 16) ? 6 : 24;
+        for (let r = 10; r <= 26; r++) { g[r][13] = 5; g[r][14] = 6; }
+        g[8][12]=28; g[8][15]=28;
+      } else if (shape === "castle") {
+        for (let r = 6; r <= 12; r++) for (let c = 11; c <= 16; c++) g[r][c] = c1;
+        for (let r = 10; r <= 15; r++) { for (let c = 4; c <= 8; c++) g[r][c] = c2; for (let c = 19; c <= 23; c++) g[r][c] = c2; }
+        for (let r = 13; r <= 31; r++) for (let c = 8; c <= 19; c++) g[r][c] = (r + c) % 3 === 0 ? 3 : 25;
+        for (let r = 16; r <= 31; r++) { for (let c = 4; c <= 8; c++) g[r][c] = 4; for (let c = 19; c <= 23; c++) g[r][c] = 4; }
+        for (let r = 24; r <= 31; r++) for (let c = 12; c <= 15; c++) g[r][c] = 24;
       } else {
-        for (let r = 0; r < R; r++) {
-          for (let c = 0; c < C; c++) {
-            g[r][c] = [4, 15, 11, 20, 3][(r + Math.floor(c / 2)) % 5];
+        // Dulciuri & Flori mari
+        for (let r = 7; r <= 22; r++) {
+          for (let c = 5; c <= 22; c++) {
+            const d = Math.hypot(r - 14.5, c - 13.5);
+            if (d <= 8.5) g[r][c] = [c1, c2, 5, 3, 9, 17, 25][Math.floor(d + r + c) % 7];
           }
         }
-        for (let r = 4; r <= 11; r++) for (let c = 2; c <= 8; c++) g[r][c] = [1, 5, 13, 19, 9][(r + c) % 5];
-        for (let r = 12; r <= 21; r++) g[r][5] = 25;
-        for (let r = 14; r <= 21; r++) for (let c = 11; c <= 19; c++) g[r][c] = (c % 2 === 0) ? 23 : 24;
-        for (let r = 8; r <= 13; r++) for (let c = 10; c <= 20; c++) g[r][c] = (r % 2 === 0) ? 2 : 3;
-        g[10][12]=5; g[10][15]=13; g[10][18]=19; g[12][13]=7; g[12][17]=9;
-        for (let r = 5; r <= 7; r++) for (let c = 14; c <= 16; c++) g[r][c] = 8;
-        g[4][15] = 21;
+        for (let r = 23; r <= 33; r++) for (let c = 9; c <= 18; c++) g[r][c] = (c % 2 === 0) ? 23 : 24;
       }
       return g;
     }
 
-    let currentLevel = 0, selectedNum = 1, glitterOn = false, isDrawing = false, filledState = [], bgIndex = 0, gridMatrix = [], zoomBig = false;
-    const bgs = ["#fff0f6", "#f3f0ff", "#e6fcf5", "#fff9db"];
+    let currentIdx = 0, selectedCat = Object.keys(CATEGORIES)[0], selectedNum = 1, glitterOn = false, isDrawing = false, filledState = [], gridMatrix = [], zoomBig = false;
 
-    function initTabs() {
-      const tabs = document.getElementById('levelTabs');
-      tabs.innerHTML = '';
-      scenes.forEach((sc, i) => {
+    function openGallery() {
+      document.getElementById('galleryModal').style.display = 'flex';
+      renderGallery();
+    }
+    function closeGallery() { document.getElementById('galleryModal').style.display = 'none'; }
+
+    function renderGallery() {
+      const catTabs = document.getElementById('catTabs');
+      catTabs.innerHTML = '';
+      Object.keys(CATEGORIES).forEach(cat => {
         const b = document.createElement('button');
-        b.textContent = sc.name;
-        if (i === currentLevel) b.classList.add('selected');
-        b.onclick = () => loadLevel(i);
-        tabs.appendChild(b);
+        b.textContent = cat;
+        if (cat === selectedCat) b.classList.add('selected');
+        b.onclick = () => { selectedCat = cat; renderGallery(); };
+        catTabs.appendChild(b);
+      });
+
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = '';
+      ALL_SCENES.forEach((sc, idx) => {
+        if (sc.cat !== selectedCat) return;
+        const card = document.createElement('div');
+        card.className = 'card' + (idx === currentIdx ? ' active-card' : '');
+        card.innerHTML = `<span>${sc.icon}</span>#${idx + 1} ${sc.title}`;
+        card.onclick = () => { loadLevel(idx); closeGallery(); };
+        grid.appendChild(card);
       });
     }
 
     function loadLevel(idx) {
-      currentLevel = idx;
-      gridMatrix = buildFullGrid(scenes[idx].type);
+      currentIdx = idx;
+      const sc = ALL_SCENES[idx];
+      document.getElementById('sceneTitle').textContent = `${sc.icon} #${idx + 1} ${sc.title}`;
+      gridMatrix = generateBigArt(sc);
       filledState = gridMatrix.map(row => row.map(() => false));
-      const present = new Set(gridMatrix.flat());
-      selectedNum = [...present].sort((a, b) => a - b)[0];
-      initTabs();
+      const present = [...new Set(gridMatrix.flat())].sort((a, b) => a - b);
+      selectedNum = present[0];
+      updateProgress();
       renderPalette();
       renderGrid();
+    }
+
+    function updateProgress() {
+      const total = gridMatrix.length * gridMatrix[0].length;
+      let done = 0;
+      filledState.forEach(r => r.forEach(v => { if (v) done++; }));
+      document.getElementById('progressText').textContent = Math.round((done / total) * 100) + '%';
     }
 
     function renderPalette() {
@@ -212,12 +300,14 @@
     }
 
     function renderGrid() {
+      const wrap = document.getElementById('gridWrap');
       const gridEl = document.getElementById('pixelGrid');
       const rows = gridMatrix.length, cols = gridMatrix[0].length;
-      const availW = window.innerWidth - 10;
-      const availH = window.innerHeight - 175;
-      const fitSize = Math.floor(Math.min(availW / cols, availH / rows));
-      const cellSize = zoomBig ? Math.max(24, fitSize + 9) : Math.max(15, fitSize);
+      const cellW = Math.floor(wrap.clientWidth / cols);
+      const cellH = Math.floor(wrap.clientHeight / rows);
+      const baseSize = Math.max(12, Math.min(cellW, cellH));
+      const cellSize = zoomBig ? baseSize + 9 : baseSize;
+
       gridEl.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
       gridEl.style.gridTemplateRows = `repeat(${rows}, ${cellSize}px)`;
       gridEl.innerHTML = '';
@@ -246,32 +336,31 @@
       const val = gridMatrix[r][c];
       if (val === selectedNum && !filledState[r][c]) {
         filledState[r][c] = true;
+        updateProgress();
         renderGrid();
         renderPalette();
-        const allDone = gridMatrix.every((row, ri) => row.every((_, ci) => filledState[ri][ci]));
-        if (allDone) setTimeout(() => alert('🎉 Bravo, Tamarica! Ai colorat tot tabloul!'), 150);
+        const allDone = filledState.every(row => row.every(Boolean));
+        if (allDone) setTimeout(() => alert('🎉 Bravo, Tamarica! Ai terminat tabloul!'), 150);
       }
     }
 
     const gridEl = document.getElementById('pixelGrid');
     gridEl.addEventListener('pointerdown', (e) => {
       isDrawing = true;
-      const target = document.elementFromPoint(e.clientX, e.clientY);
-      if (target && target.dataset.r !== undefined) paintCell(Number(target.dataset.r), Number(target.dataset.c));
+      const t = document.elementFromPoint(e.clientX, e.clientY);
+      if (t && t.dataset.r !== undefined) paintCell(Number(t.dataset.r), Number(t.dataset.c));
     });
     gridEl.addEventListener('pointermove', (e) => {
       if (!isDrawing) return;
-      const target = document.elementFromPoint(e.clientX, e.clientY);
-      if (target && target.dataset.r !== undefined) paintCell(Number(target.dataset.r), Number(target.dataset.c));
+      const t = document.elementFromPoint(e.clientX, e.clientY);
+      if (t && t.dataset.r !== undefined) paintCell(Number(t.dataset.r), Number(t.dataset.c));
     });
     window.addEventListener('pointerup', () => { isDrawing = false; });
 
-    function toggleGlitter() {
-      glitterOn = !glitterOn;
-      document.getElementById('glitterBtn').classList.toggle('active', glitterOn);
-      renderGrid();
-    }
+    function toggleGlitter() { glitterOn = !glitterOn; document.getElementById('glitterBtn').classList.toggle('active', glitterOn); renderGrid(); }
     function toggleZoom() { zoomBig = !zoomBig; renderGrid(); }
+    function resetLevel() { loadLevel(currentIdx); }
+
     function useHint() {
       for (let r = 0; r < gridMatrix.length; r++) {
         for (let c = 0; c < gridMatrix[0].length; c++) {
@@ -279,35 +368,33 @@
         }
       }
     }
-    function resetLevel() { loadLevel(currentLevel); }
-    function changeBg() { bgIndex = (bgIndex + 1) % bgs.length; document.querySelector('.grid-wrap').style.background = bgs[bgIndex]; }
 
     function saveArt() {
-      const rows = gridMatrix.length, cols = gridMatrix[0].length, size = 25;
+      const rows = gridMatrix.length, cols = gridMatrix[0].length, s = 20;
       const c = document.createElement('canvas');
-      c.width = cols * size; c.height = rows * size;
+      c.width = cols * s; c.height = rows * s;
       const ctx = c.getContext('2d');
       ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
       for (let r = 0; r < rows; r++) {
         for (let col = 0; col < cols; col++) {
           if (filledState[r][col]) {
             ctx.fillStyle = PALETTE[gridMatrix[r][col]];
-            ctx.fillRect(col * size, r * size, size, size);
+            ctx.fillRect(col * s, r * s, s, s);
           }
         }
       }
       const a = document.createElement('a');
-      a.download = `tamarica-${scenes[currentLevel].type}.png`;
+      a.download = `tamarica-${currentIdx + 1}.png`;
       a.href = c.toDataURL();
       a.click();
     }
 
     let audioCtx = null, songIdx = 0, musicTimer = null;
     const songs = [
-      { name: "Mozart: OFF", tempo: 400, notesStr: "" },
-      { name: "Sonata K.545", tempo: 320, notesStr: "523,659,784,494,523,587,523,0,880,1046,784,659,698,659,587,523,0" },
-      { name: "Mica Serenadă", tempo: 300, notesStr: "784,0,587,784,0,587,784,587,784,988,1175,0,1046,0,880,1046,0,880,1046,880,698,587,0" },
-      { name: "Variațiuni Mozart", tempo: 360, notesStr: "523,523,784,784,880,880,784,0,698,698,659,659,587,587,523,0" }
+      { name: "Mozart", tempo: 400, notesStr: "" },
+      { name: "Sonata", tempo: 320, notesStr: "523,659,784,494,523,587,523,0,880,1046,784,659,698,659,587,523,0" },
+      { name: "Serenadă", tempo: 300, notesStr: "784,0,587,784,0,587,784,587,784,988,1175,0,1046,0,880,1046,0,880,1046,880,698,587,0" },
+      { name: "Variațiuni", tempo: 360, notesStr: "523,523,784,784,880,880,784,0,698,698,659,659,587,587,523,0" }
     ];
 
     function cycleMusic() {

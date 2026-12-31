@@ -6,31 +6,31 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#ff4da6">
-  <title>Atelierul Tamaricăi - Colorat pe Numere</title>
+  <title>Atelierul Tamaricăi - Ediția Avansată</title>
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
     body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(135deg, #ffe6f2, #e6f0ff); display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
-    header { background: #ff4da6; color: white; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); flex-shrink: 0; }
-    header h1 { margin: 0; font-size: 1.05rem; }
-    .top-btns { display: flex; gap: 5px; }
-    button { border: none; border-radius: 10px; padding: 6px 9px; font-weight: bold; font-size: 0.8rem; cursor: pointer; background: white; color: #ff4da6; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    header { background: #ff4da6; color: white; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); flex-shrink: 0; }
+    header h1 { margin: 0; font-size: 0.98rem; }
+    .top-btns { display: flex; gap: 4px; }
+    button { border: none; border-radius: 10px; padding: 6px 8px; font-weight: bold; font-size: 0.76rem; cursor: pointer; background: white; color: #ff4da6; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
     button:active { transform: scale(0.95); }
     button.active { background: #ffe066; color: #222; }
-    .templates { display: flex; gap: 6px; padding: 6px 8px; overflow-x: auto; background: rgba(255,255,255,0.85); flex-shrink: 0; }
+    .templates { display: flex; gap: 6px; padding: 6px 8px; overflow-x: auto; background: rgba(255,255,255,0.88); flex-shrink: 0; }
     .templates button { flex-shrink: 0; background: #fff0f6; border: 1px solid #ffb3d9; }
     .templates button.selected { background: #ff4da6; color: white; }
-    .grid-wrap { flex: 1; display: flex; justify-content: center; align-items: center; padding: 8px; overflow: hidden; }
-    #pixelGrid { display: grid; background: white; border: 3px solid #ff80bf; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); touch-action: none; }
-    .cell { border: 1px solid #cccccc; display: flex; justify-content: center; align-items: center; font-weight: bold; color: #444; font-size: 0.78rem; cursor: pointer; }
-    .cell.filled { border-color: rgba(0,0,0,0.08); }
-    .cell.glitter { background-image: radial-gradient(circle, rgba(255,255,255,0.9) 14%, transparent 18%), radial-gradient(circle, rgba(255,255,255,0.75) 12%, transparent 16%); background-size: 12px 12px; background-position: 0 0, 6px 6px; }
-    .controls { background: white; padding: 8px 10px 12px; border-top-left-radius: 18px; border-top-right-radius: 18px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
-    .palette-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 4px; }
-    .num-btn { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 0 0 1px #999; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 0.95rem; text-shadow: 0 0 3px #fff, 0 0 3px #fff; color: #111; }
-    .num-btn.selected { transform: scale(1.15); box-shadow: 0 0 0 3px #ff4da6; }
-    .num-btn.done { opacity: 0.35; }
-    .tools-row { display: flex; gap: 6px; justify-content: space-between; }
-    .tools-row button { flex: 1; background: #f8f0f5; color: #333; padding: 7px 4px; font-size: 0.78rem; }
+    .grid-wrap { flex: 1; display: flex; justify-content: center; align-items: center; padding: 6px; overflow: auto; }
+    #pixelGrid { display: grid; background: white; border: 3px solid #ff80bf; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); touch-action: none; margin: auto; }
+    .cell { border: 1px solid #d8d8d8; display: flex; justify-content: center; align-items: center; font-weight: 800; color: #555; font-size: 0.62rem; cursor: pointer; }
+    .cell.filled { border-color: rgba(0,0,0,0.06); }
+    .cell.glitter { background-image: radial-gradient(circle, rgba(255,255,255,0.92) 15%, transparent 20%), radial-gradient(circle, rgba(255,255,255,0.8) 12%, transparent 18%); background-size: 10px 10px; background-position: 0 0, 5px 5px; }
+    .controls { background: white; padding: 8px 10px 12px; border-top-left-radius: 18px; border-top-right-radius: 18px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 7px; flex-shrink: 0; }
+    .palette-row { display: flex; gap: 7px; overflow-x: auto; padding: 3px 4px; }
+    .num-btn { width: 35px; height: 35px; border-radius: 50%; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 0 0 1px #888; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 0.9rem; text-shadow: 0 0 3px #fff, 0 0 3px #fff; color: #111; }
+    .num-btn.selected { transform: scale(1.16); box-shadow: 0 0 0 3px #ff4da6; }
+    .num-btn.done { opacity: 0.3; }
+    .tools-row { display: flex; gap: 5px; justify-content: space-between; }
+    .tools-row button { flex: 1; background: #f8f0f5; color: #333; padding: 7px 3px; font-size: 0.74rem; }
     .tools-row button.active { background: #ffe066; color: #111; border: 1px solid #f59f00; }
   </style>
 </head>
@@ -38,7 +38,7 @@
   <header>
     <h1>👑 Atelierul Tamaricăi</h1>
     <div class="top-btns">
-      <button id="musicBtn" onclick="toggleMusic()">🎵 Muzică</button>
+      <button id="musicBtn" onclick="cycleMusic()">🎵 Muzică: OFF</button>
       <button onclick="resetLevel()">🔄 Reset</button>
       <button onclick="saveArt()" style="background:#ffe066;color:#222;">💾 Salvează</button>
     </div>
@@ -50,107 +50,129 @@
   <div class="controls">
     <div class="palette-row" id="palette"></div>
     <div class="tools-row">
-      <button id="glitterBtn" onclick="toggleGlitter()">✨ Sclipici: OPRIT</button>
+      <button id="glitterBtn" onclick="toggleGlitter()">✨ Sclipici</button>
       <button id="hintBtn" onclick="useHint()">💡 Indiciu</button>
+      <button onclick="toggleZoom()">🔍 Zoom</button>
       <button onclick="changeBg()">🎨 Fundal</button>
     </div>
   </div>
   <script>
     const levels = [
       {
-        name: "👸 Prințesă",
-        colors: { 1: "#ffd700", 2: "#ffe0bd", 3: "#ff1493", 4: "#ff69b4", 5: "#00bfff", 6: "#222222" },
+        name: "💃 Păpușă Fashion",
+        colors: { 1: "#ffd700", 2: "#8b4513", 3: "#ffe0bd", 4: "#ff1493", 5: "#ff69b4", 6: "#00bfff", 7: "#9370db", 8: "#222222", 9: "#ffffff" },
         rows: [
-          "000010101000",
-          "000011111000",
-          "000111111100",
-          "001122222110",
-          "001262226210",
-          "001222322210",
-          "000122222100",
-          "000043334000",
-          "000433533400",
-          "004333333340",
-          "043333333334",
-          "033333333333"
+          "000000101010000000",
+          "000000111110000000",
+          "000002222222000000",
+          "000022222222200000",
+          "000223333333220000",
+          "000223893389322000",
+          "000223334333220000",
+          "000222333332220000",
+          "002200053500022000",
+          "002000444440002000",
+          "000005464645000000",
+          "000033444443300000",
+          "000330771770330000",
+          "000007757577000000",
+          "000077577757700000",
+          "000775777775770000",
+          "007777777777777000",
+          "000003300033000000",
+          "000004400044000000"
         ]
       },
       {
-        name: "👑 Coroană",
-        colors: { 1: "#ffd700", 2: "#ff1493", 3: "#00bfff", 4: "#ff8c00" },
+        name: "🧚 Zână Fermecată",
+        colors: { 1: "#ffd700", 2: "#ff69b4", 3: "#ffe0bd", 4: "#00ced1", 5: "#7fffd4", 6: "#9370db", 7: "#ff1493", 8: "#222222" },
         rows: [
-          "000000000000",
-          "000002000000",
-          "010001000010",
-          "011011100110",
-          "011112111110",
-          "013111113110",
-          "011144411110",
-          "011111111110",
-          "012131213120",
-          "011111111110",
-          "000000000000",
-          "000000000000"
+          "000000011100000000",
+          "000000111110000000",
+          "000001133311000000",
+          "004401383831044000",
+          "045541337331455400",
+          "454554033304554540",
+          "455454226224545540",
+          "045543266623455400",
+          "004433626263344000",
+          "000330666660330000",
+          "004540262620454000",
+          "045542266622455400",
+          "045426626266245400",
+          "004026266626204000",
+          "000000030300000000",
+          "000000030300000000",
+          "000000220220000000"
         ]
       },
       {
-        name: "🐱 Pisicuță",
-        colors: { 1: "#ffb6c1", 2: "#333333", 3: "#ff69b4", 4: "#87cefa", 5: "#f0f0f0" },
+        name: "🏰 Castel de Basm",
+        colors: { 1: "#ff1493", 2: "#ff69b4", 3: "#fff0f5", 4: "#ffd700", 5: "#00bfff", 6: "#8b4513", 7: "#32cd32", 8: "#9370db" },
         rows: [
-          "000000000000",
-          "002000000200",
-          "002100001200",
-          "002122221200",
-          "002555555200",
-          "002545545200",
-          "002553355200",
-          "000255552000",
-          "000233332000",
-          "002555555200",
-          "002555555200",
-          "000222222000"
+          "000000001000000000",
+          "000000011100000000",
+          "001000114110001000",
+          "011100888880011100",
+          "114110335330114110",
+          "222220335330222220",
+          "335332222222335330",
+          "335333343433335330",
+          "333333353533333330",
+          "335333333333335330",
+          "333333666663333330",
+          "335336646466335330",
+          "333336666666333330",
+          "777776666666777770",
+          "717476666666747170",
+          "777777777777777770"
         ]
       },
       {
-        name: "🦄 Unicorn",
-        colors: { 1: "#ffd700", 2: "#ff69b4", 3: "#9370db", 4: "#00ced1", 5: "#222222", 6: "#f8e8f8" },
+        name: "🦋 Fluture Regal",
+        colors: { 1: "#222222", 2: "#ff1493", 3: "#ff69b4", 4: "#ffd700", 5: "#00bfff", 6: "#9370db", 7: "#ff8c00", 8: "#ffffff" },
         rows: [
-          "000001000000",
-          "000001000000",
-          "000011100000",
-          "000226620000",
-          "002366662000",
-          "003665666000",
-          "004666666600",
-          "002666666200",
-          "000266666000",
-          "000666660000",
-          "000666660000",
-          "000660660000"
+          "000001000001000000",
+          "000000100010000000",
+          "011110010100111100",
+          "122221011101222210",
+          "124822114112284210",
+          "122233111113322210",
+          "166333314133336610",
+          "016677311137766100",
+          "001111114111111000",
+          "015577311137755100",
+          "158553314133558510",
+          "155566111116655510",
+          "016661001001666100",
+          "001110001000111000"
         ]
       },
       {
-        name: "💖 Inimioară",
-        colors: { 1: "#ff1493", 2: "#ff69b4", 3: "#ffb6c1", 4: "#ffffff" },
+        name: "🐱 Pisicuță Regată",
+        colors: { 1: "#ffd700", 2: "#ff1493", 3: "#333333", 4: "#ffb6c1", 5: "#ffffff", 6: "#00bfff", 7: "#ff69b4", 8: "#9370db" },
         rows: [
-          "000000000000",
-          "001110011100",
-          "012221122210",
-          "124222222221",
-          "122222222221",
-          "122233332221",
-          "012233332210",
-          "001222222100",
-          "000122221000",
-          "000012210000",
-          "000001100000",
-          "000000000000"
+          "000000101010000000",
+          "000000121210000000",
+          "003000111110003000",
+          "034303333333034300",
+          "034335555555334300",
+          "033555555555553300",
+          "035563555556355300",
+          "035566555556655300",
+          "035445557555445300",
+          "003555533355553000",
+          "000338881888330000",
+          "003555888885553000",
+          "003555555555553000",
+          "000335533355330000",
+          "000003300033000000"
         ]
       }
     ];
 
-    let currentLevel = 0, selectedNum = 1, glitterOn = false, isDrawing = false, filledState = [], bgIndex = 0, gridMatrix = [];
-    const bgs = ["linear-gradient(135deg, #ffe6f2, #e6f0ff)", "linear-gradient(135deg, #fff3bf, #ffdeeb)", "linear-gradient(135deg, #e3fafc, #f3d9fa)"];
+    let currentLevel = 0, selectedNum = 1, glitterOn = false, isDrawing = false, filledState = [], bgIndex = 0, gridMatrix = [], zoomBig = false;
+    const bgs = ["linear-gradient(135deg, #ffe6f2, #e6f0ff)", "linear-gradient(135deg, #fff3bf, #ffdeeb)", "linear-gradient(135deg, #e3fafc, #f3d9fa)", "linear-gradient(135deg, #e6fcf5, #fff0f6)"];
 
     function initTabs() {
       const tabs = document.getElementById('levelTabs');
@@ -197,8 +219,9 @@
       const gridEl = document.getElementById('pixelGrid');
       const lvl = levels[currentLevel];
       const rows = gridMatrix.length, cols = gridMatrix[0].length;
-      const maxSize = Math.min(window.innerWidth - 24, window.innerHeight - 210);
-      const cellSize = Math.max(22, Math.floor(maxSize / Math.max(rows, cols)));
+      const maxSize = Math.min(window.innerWidth - 16, window.innerHeight - 205);
+      const baseSize = Math.floor(maxSize / Math.max(rows, cols));
+      const cellSize = zoomBig ? Math.max(26, baseSize + 8) : Math.max(17, baseSize);
       gridEl.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
       gridEl.style.gridTemplateRows = `repeat(${rows}, ${cellSize}px)`;
       gridEl.innerHTML = '';
@@ -232,7 +255,7 @@
         renderGrid();
         renderPalette();
         const allDone = gridMatrix.every((row, ri) => row.every((v, ci) => v === 0 || filledState[ri][ci]));
-        if (allDone) setTimeout(() => alert('🎉 Bravo, Tamarica! Ai terminat desenul perfect!'), 150);
+        if (allDone) setTimeout(() => alert('🎉 Felicitări, Tamarica! Ai terminat această capodoperă!'), 150);
       }
     }
 
@@ -251,11 +274,11 @@
 
     function toggleGlitter() {
       glitterOn = !glitterOn;
-      const btn = document.getElementById('glitterBtn');
-      btn.textContent = glitterOn ? '✨ Sclipici: PORNIT' : '✨ Sclipici: OPRIT';
-      btn.classList.toggle('active', glitterOn);
+      document.getElementById('glitterBtn').classList.toggle('active', glitterOn);
       renderGrid();
     }
+
+    function toggleZoom() { zoomBig = !zoomBig; renderGrid(); }
 
     function useHint() {
       for (let r = 0; r < gridMatrix.length; r++) {
@@ -290,22 +313,36 @@
       a.click();
     }
 
-    let audioCtx = null, isPlaying = false, musicTimer = null;
-    function toggleMusic() {
+    let audioCtx = null, songIdx = 0, musicTimer = null;
+    const songs = [
+      { name: "OFF", notes: [] },
+      { name: "⭐ Steluța", notes: [261.63,261.63,392.00,392.00,440.00,440.00,392.00,0,349.23,349.23,329.63,329.63,293.66,293.66,261.63,0] },
+      { name: "🧚 Zâne", notes: [523.25,659.25,783.99,659.25,587.33,698.46,880.00,698.46,523.25,659.25,783.99,1046.50,880.00,783.99,659.25,0] },
+      { name: "🎈 Vesel", notes: [392.00,440.00,493.88,523.25,587.33,523.25,493.88,440.00,392.00,329.63,392.00,523.25,0] }
+    ];
+
+    function cycleMusic() {
+      clearInterval(musicTimer);
+      songIdx = (songIdx + 1) % songs.length;
       const btn = document.getElementById('musicBtn');
-      if (isPlaying) { clearInterval(musicTimer); isPlaying = false; btn.classList.remove('active'); return; }
+      const song = songs[songIdx];
+      btn.textContent = "🎵 " + song.name;
+      if (songIdx === 0) { btn.classList.remove('active'); return; }
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      isPlaying = true; btn.classList.add('active');
-      const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
-      let idx = 0;
+      btn.classList.add('active');
+      let step = 0;
       musicTimer = setInterval(() => {
-        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = 'sine'; osc.frequency.value = notes[idx % notes.length];
-        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + 0.8); idx++;
-      }, 650);
+        const freq = song.notes[step % song.notes.length];
+        if (freq > 0) {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'triangle'; osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + 0.45);
+        }
+        step++;
+      }, 420);
     }
 
     window.addEventListener('resize', renderGrid);

@@ -1,0 +1,17 @@
+{
+  "name": "Atelierul Tamaricăi",
+  "short_name": "Tamarica",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff0f6",
+  "theme_color": "#ff1493",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

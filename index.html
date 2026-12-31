@@ -9,8 +9,45 @@
   <title>Atelierul Tamaricăi - 54 Desene & 28 Culori</title>
     <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="apple-touch-icon" href="icon.svg">
-    <link rel="manifest" href="manifest.json">
-  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+     <script>
+    (function() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 512, 512);
+      g.addColorStop(0, '#ff1493'); g.addColorStop(1, '#9370db');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.roundRect(0, 0, 512, 512, 110); ctx.fill();
+      ctx.fillStyle = '#ffd700'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(110, 300); ctx.lineTo(140, 165); ctx.lineTo(205, 225);
+      ctx.lineTo(256, 135); ctx.lineTo(307, 225); ctx.lineTo(372, 165);
+      ctx.lineTo(402, 300); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillRect(110, 308, 292, 36);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 66px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('TAMARICA', 256, 425);
+      const pngUrl = c.toDataURL('image/png');
+
+      const manifest = {
+        name: "Atelierul Tamaricăi",
+        short_name: "Tamarica",
+        start_url: location.href,
+        display: "standalone",
+        background_color: "#fff0f6",
+        theme_color: "#ff1493",
+        icons: [
+          { src: pngUrl, sizes: "192x192", type: "image/png" },
+          { src: pngUrl, sizes: "512x512", type: "image/png" }
+        ]
+      };
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+      document.head.appendChild(link);
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+    })();
+  </script>
+  
 
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
